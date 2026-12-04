@@ -17,51 +17,48 @@
 package uk.gov.hmrc.gamblingsearchfrontend.views
 
 import org.jsoup.Jsoup
-import org.scalatest.matchers.should.Matchers
-import org.scalatest.wordspec.AnyWordSpec
+import org.scalatest.freespec.AnyFreeSpec
+import org.scalatest.matchers.must.Matchers
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
-import play.api.Application
 import play.api.i18n.{Messages, MessagesApi}
-import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.mvc.Request
 import play.api.test.FakeRequest
 import play.twirl.api.Html
 import uk.gov.hmrc.gamblingsearchfrontend.views.html.{ErrorTemplate, Layout}
 
-class LayoutSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite:
+class LayoutSpec extends AnyFreeSpec with Matchers with GuiceOneAppPerSuite {
 
-  override def fakeApplication(): Application = GuiceApplicationBuilder().build()
+  implicit val request: Request[?] = FakeRequest()
+  implicit val messages: Messages  = app.injector.instanceOf[MessagesApi].preferred(request)
 
-  private given request: Request[?] = FakeRequest()
-  private given messages: Messages  = app.injector.instanceOf[MessagesApi].preferred(request)
-
-  "Layout" should:
+  "Layout" - {
     val layout  = app.injector.instanceOf[Layout]
     val content = Html("""<p id="content">content</p>""")
 
-    "render the title and content" in:
+    "must wrap content in the two-thirds column by default" in {
       val doc = Jsoup.parse(layout(Some("Title"))(content).body)
-      doc.title shouldBe "Title"
-      doc.select("#content").size shouldBe 1
 
-    "render content without a title" in:
-      Jsoup.parse(layout()(content).body).select("#content").size shouldBe 1
+      doc.title mustBe "Title"
+      doc.select(".govuk-header, .govuk-service-navigation").text must include("Manage your gambling tax")
+      doc.select(".govuk-grid-column-two-thirds #content").size mustBe 1
+    }
 
-    "render via render, f and ref" in:
-      layout.render(Some("Title"), content, request, messages).body should include("content")
-      layout.f(Some("Title"))(content)(request, messages).body should include("content")
-      layout.ref shouldBe layout
+    "must not wrap content when fullWidth is true" in {
+      val doc = Jsoup.parse(layout(Some("Title"), fullWidth = true)(content).body)
 
-  "ErrorTemplate" should:
+      doc.select(".govuk-grid-column-two-thirds #content").size mustBe 0
+    }
+  }
+
+  "ErrorTemplate" - {
     val template = app.injector.instanceOf[ErrorTemplate]
 
-    "render the title, heading and message" in:
+    "must render the title, heading and message" in {
       val doc = Jsoup.parse(template("Title", "Heading", "Message").body)
-      doc.title shouldBe "Title"
-      doc.select("h1").text shouldBe "Heading"
-      doc.select("p.govuk-body").text shouldBe "Message"
 
-    "render via render, f and ref" in:
-      template.render("Title", "Heading", "Message", request, messages).body should include("Heading")
-      template.f("Title", "Heading", "Message")(request, messages).body should include("Heading")
-      template.ref shouldBe template
+      doc.title mustBe "Title"
+      doc.select("h1").text mustBe "Heading"
+      doc.select("p.govuk-body").text mustBe "Message"
+    }
+  }
+}

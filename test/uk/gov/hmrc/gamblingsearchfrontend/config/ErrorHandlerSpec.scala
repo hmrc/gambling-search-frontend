@@ -17,26 +17,21 @@
 package uk.gov.hmrc.gamblingsearchfrontend.config
 
 import org.scalatest.concurrent.ScalaFutures
-import org.scalatest.matchers.should.Matchers
-import org.scalatest.wordspec.AnyWordSpec
+import org.scalatest.freespec.AnyFreeSpec
+import org.scalatest.matchers.must.Matchers
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
-import play.api.Application
 import play.api.test.FakeRequest
-import play.api.inject.guice.GuiceApplicationBuilder
 
-class ErrorHandlerSpec extends AnyWordSpec
-  with Matchers
-  with GuiceOneAppPerSuite
-  with ScalaFutures:
+class ErrorHandlerSpec extends AnyFreeSpec with Matchers with GuiceOneAppPerSuite with ScalaFutures {
 
-  override def fakeApplication(): Application =
-    new GuiceApplicationBuilder()
-      .build()
+  private val handler = app.injector.instanceOf[ErrorHandler]
 
-  private val fakeRequest = FakeRequest("GET", "/")
-  private val handler     = app.injector.instanceOf[ErrorHandler]
+  "standardErrorTemplate" - {
 
-  "standardErrorTemplate" should:
-    "render HTML" in:
-      val html = handler.standardErrorTemplate("title", "heading", "message")(fakeRequest).futureValue
-      html.contentType shouldBe "text/html"
+    "must render HTML" in {
+      val html = handler.standardErrorTemplate("title", "heading", "message")(FakeRequest()).futureValue
+
+      html.contentType mustBe "text/html"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.gamblingsearchfrontend.controllers.routes.SearchForRegisteredBusinessController
+@import uk.gov.hmrc.gamblingsearchfrontend.models.{PaginationParams, RegisteredBusiness}
+@import java.net.URLEncoder
+@import java.nio.charset.StandardCharsets
+@import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.InputWidth.Fixed10
+@import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.govuk.errorsummary.*
+@import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.govuk.input.*
+@import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.govuk.label.*
+@import uk.gov.hmrc.gamblingsearchfrontend.views.html.components.*
+
+@this(
+    layout: Layout,
+    formHelper: FormWithCSRF,
+    govukErrorSummary: GovukErrorSummary,
+    govukInput: GovukInput,
+    govukButton: GovukButton,
+    h1: H1,
+    p: Paragraph,
+    bulletList: BulletList,
+    pagination: uk.gov.hmrc.gamblingsearchfrontend.views.html.components.Pagination
+)
+
+@(form: Form[_], results: Seq[RegisteredBusiness] = Nil, paginationParams: PaginationParams = PaginationParams(0, 10, 1))(implicit request: Request[_], messages: Messages)
+
+@pageUrl(page: Int) = @{
+    val postcode = URLEncoder.encode(form("value").value.getOrElse(""), StandardCharsets.UTF_8)
+    Call("GET", s"${SearchForRegisteredBusinessController.onPageLoad.url}?postcode=$postcode&page=$page")
+}
+
+@layout(pageTitle = Some(title(form, "searchForRegisteredBusiness.title")), fullWidth = true) {
+
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+            @if(form.hasErrors) {
+                @govukErrorSummary(ErrorSummaryViewModel(form))
+            }
+
+            @h1("searchForRegisteredBusiness.heading")
+
+            @p("searchForRegisteredBusiness.p1")
+            @p("searchForRegisteredBusiness.p2")
+            @bulletList(Seq("searchForRegisteredBusiness.bullet1", "searchForRegisteredBusiness.bullet2"))
+
+            @formHelper(action = SearchForRegisteredBusinessController.onSubmit, Symbol("autoComplete") -> "off") {
+                @govukInput(
+                    InputViewModel(
+                        field = form("value"),
+                        label = LabelViewModel(messages("searchForRegisteredBusiness.label")).withCssClass("govuk-label--m")
+                    )
+                    .withWidth(Fixed10)
+                )
+
+                @govukButton(ButtonViewModel(messages("searchForRegisteredBusiness.button")))
+            }
+        </div>
+    </div>
+
+    @if(results.nonEmpty) {
+        @if(paginationParams.totalRecords > paginationParams.pageSize) {
+            <p class="govuk-body" id="results-count">
+                @messages(
+                    "searchForRegisteredBusiness.pagination.displaying",
+                    paginationParams.firstRecord,
+                    paginationParams.lastRecord,
+                    paginationParams.totalRecords
+                )
+            </p>
+        }
+
+        <table class="govuk-table" id="results">
+            <caption class="govuk-table__caption govuk-table__caption--m">@messages("searchForRegisteredBusiness.results.caption")</caption>
+            <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header govuk-!-width-one-half">@messages("searchForRegisteredBusiness.results.th.name")</th>
+                    <th scope="col" class="govuk-table__header">@messages("searchForRegisteredBusiness.results.th.address")</th>
+                </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+                @for(business <- results) {
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell">@business.name</td>
+                        <td class="govuk-table__cell">@business.address</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @pagination(paginationParams.pageNo, paginationParams.totalPages, pageUrl)
+    }
+}
