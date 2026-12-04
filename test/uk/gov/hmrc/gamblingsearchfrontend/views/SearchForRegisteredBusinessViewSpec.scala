@@ -61,7 +61,7 @@ class SearchForRegisteredBusinessViewSpec extends AnyFreeSpec with Matchers with
           "If the business:"
         )
         page.select("ul.govuk-list--bullet li").eachText.toArray mustBe Array(
-          "has a licence or permit, enter the postcode of the business’ main address.",
+          "has a licence or permit, enter the postcode of the main address.",
           "does not have a licence or permit, enter the postcode of the individual premises."
         )
       }
