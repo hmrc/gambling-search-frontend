@@ -14,6 +14,11 @@ lazy val microservice = Project("gambling-search-frontend", file("."))
     scalacOptions += "-Wconf:src=routes/.*:s",
     scalacOptions += "-Wconf:msg=unused import&src=html/.*:s",
     pipelineStages := Seq(gzip),
+    TwirlKeys.templateImports ++= Seq(
+      "uk.gov.hmrc.govukfrontend.views.html.components._",
+      "uk.gov.hmrc.gamblingsearchfrontend.views.ViewUtils._",
+      "uk.gov.hmrc.gamblingsearchfrontend.viewmodels.govuk.all._"
+    ),
   )
   .settings(CodeCoverageSettings.settings: _*)
 

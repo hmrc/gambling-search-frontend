@@ -1,4 +1,8 @@
 # microservice specific routes
 
-->         /hmrc-frontend           hmrcfrontend.Routes
-GET        /assets/*file            controllers.Assets.versioned(path = "/public", file: Asset)
+->         /hmrc-frontend                                         hmrcfrontend.Routes
+GET        /assets/*file                                          controllers.Assets.versioned(path = "/public", file: Asset)
+
+GET        /page-not-found                                        uk.gov.hmrc.gamblingsearchfrontend.controllers.PageNotFoundController.onPageLoad
+GET        /search-for-machine-games-duty-registered-business     uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchForRegisteredBusinessController.onPageLoad
+POST       /search-for-machine-games-duty-registered-business     uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchForRegisteredBusinessController.onSubmit

@@ -16,18 +16,21 @@
 
 @import uk.gov.hmrc.gamblingsearchfrontend.config.AppConfig
 @import uk.gov.hmrc.hmrcfrontend.views.html.helpers.HmrcStandardPage
-@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage.HmrcStandardPageParams
+@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage.{HmrcStandardPageParams, TemplateOverrides}
 
 @this(
   appConfig: AppConfig,
   hmrcStandardPage: HmrcStandardPage
 )
 
-@(pageTitle: Option[String] = None)(contentBlock: Html)(implicit request: RequestHeader, messages: Messages)
+@(pageTitle: Option[String], fullWidth: Boolean = false)(contentBlock: Html)(implicit request: RequestHeader, messages: Messages)
 
 @hmrcStandardPage(
   HmrcStandardPageParams(
     pageTitle = pageTitle,
+    templateOverrides = TemplateOverrides(
+      mainContentLayout = if(fullWidth) Some((content: Html) => content) else None
+    ),
     isWelshTranslationAvailable = appConfig.welshLanguageSupportEnabled
   )
 )(contentBlock)
