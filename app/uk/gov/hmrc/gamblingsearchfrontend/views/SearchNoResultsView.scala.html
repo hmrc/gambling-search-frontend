@@ -26,12 +26,13 @@ bulletList: BulletList
 
 @(postcode: String)(implicit request: Request[_], messages: Messages)
 
-<a href="@SearchForRegisteredBusinessController.onPageLoad"
-   class="govuk-back-link">
-    @messages("searchNoResults.back")
-</a>
 
-@layout(pageTitle = Some(messages("searchNoResults.title"))) {
+@layout(
+    pageTitle = Some(messages("searchNoResults.title")),
+    fullWidth = true,
+    showBackLink = true,
+    backLinkUrl = Some(SearchForRegisteredBusinessController.onPageLoad.url)
+) {
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
@@ -56,7 +57,7 @@ bulletList: BulletList
 
         <p class="govuk-body">
             <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad">
-                @messages("searchNoResults.searchAgain")
+                @messages("site.searchAgain")
             </a>
         </p>
 
