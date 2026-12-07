@@ -2,6 +2,9 @@ service.name = Manage your gambling tax
 
 site.govuk = GOV.UK
 
+site.back = Back
+site.searchAgain = Search again
+site.contactHmrc = Contact HMRC
 site.pagination.landmark = Pagination
 site.pagination.item = Page {0}
 site.pagination.page = page
@@ -34,3 +37,13 @@ searchForRegisteredBusiness.pagination.displaying = Displaying {0} to {1} of {2}
 searchForRegisteredBusiness.results.caption = Registered businesses
 searchForRegisteredBusiness.results.th.name = Business name
 searchForRegisteredBusiness.results.th.address = Address
+
+searchNoResults.title = No results found
+searchNoResults.caption = Manage your details
+searchNoResults.heading = No results found
+searchNoResults.p1 = There are no results for "{0}".
+searchNoResults.p2 = You can try:
+searchNoResults.bullet1 = checking the spelling/registration number
+searchNoResults.bullet2 = using fewer words
+searchNoResults.bullet3 = using different keywords
+searchNoResults.searchAgain = Search again
