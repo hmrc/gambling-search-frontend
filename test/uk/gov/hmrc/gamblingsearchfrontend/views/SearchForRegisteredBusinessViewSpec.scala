@@ -51,7 +51,7 @@ class SearchForRegisteredBusinessViewSpec extends AnyFreeSpec with Matchers with
       val page = parse(view(form))
 
       "must render the correct title and heading" in {
-        page.title mustBe "Search for a Machine Games Duty registered business - Manage your gambling tax - GOV.UK"
+        page.title mustBe "Search for a Machine Games Duty registered business - The Machine Games Duty register - GOV.UK"
         page.select("h1").text mustBe "Search for a Machine Games Duty registered business"
       }
 
@@ -93,10 +93,10 @@ class SearchForRegisteredBusinessViewSpec extends AnyFreeSpec with Matchers with
     "when showing results" - {
       val page = parse(view(form.fill("G5 8NP"), results, PaginationParams(2, 10, 1)))
 
-      "must render the results table with caption, headers and one row per business" in {
+      "must render the results heading, table headers and one row per business" in {
         val rows = page.select("table tbody tr")
 
-        page.select("table caption").text mustBe "Registered businesses"
+        page.select("h2.govuk-heading-m").text mustBe "Registered businesses"
         page.select("table thead th").eachText.toArray mustBe Array("Business name", "Address")
         rows.size mustBe 2
         rows.get(0).select("td").eachText.toArray mustBe Array("Business business", "123 Goodge street, Glasgow, G5 8NP")
