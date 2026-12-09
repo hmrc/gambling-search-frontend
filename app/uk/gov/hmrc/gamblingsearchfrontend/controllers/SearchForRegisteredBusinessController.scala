@@ -54,7 +54,7 @@ class SearchForRegisteredBusinessController @Inject() (
           .fold(
             formWithErrors => BadRequest(view(formWithErrors)),
             validPostcode =>
-              fakeResults.getOrElse(validPostcode.toUpperCase, Nil) match {
+              fakeResults.getOrElse(validPostcode, Nil) match {
                 case Nil     => Redirect(routes.PageNotFoundController.onPageLoad)
                 case results =>
                   val requestedPage = request.getQueryString("page").flatMap(_.toIntOption).getOrElse(1)

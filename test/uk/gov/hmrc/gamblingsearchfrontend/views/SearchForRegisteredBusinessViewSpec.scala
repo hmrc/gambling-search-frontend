@@ -51,7 +51,7 @@ class SearchForRegisteredBusinessViewSpec extends AnyFreeSpec with Matchers with
       val page = parse(view(form))
 
       "must render the correct title and heading" in {
-        page.title mustBe "Search for a Machine Games Duty registered business - The Machine Games Duty register - GOV.UK"
+        page.title mustBe "Search for a Machine Games Duty registered business - Machine Games Duty register - GOV.UK"
         page.select("h1").text mustBe "Search for a Machine Games Duty registered business"
       }
 
