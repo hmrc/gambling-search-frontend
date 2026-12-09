@@ -77,7 +77,6 @@ class SearchForRegisteredBusinessController @Inject() (
                       case _ =>
                         ""
                     }
-
                     RegisteredBusiness(name, item.address.getOrElse(""))
                   }
 
