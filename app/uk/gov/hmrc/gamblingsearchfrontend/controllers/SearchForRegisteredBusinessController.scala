@@ -20,50 +20,81 @@ import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.gamblingsearchfrontend.forms.PostcodeFormProvider
 import uk.gov.hmrc.gamblingsearchfrontend.models.{PaginationParams, RegisteredBusiness}
+import uk.gov.hmrc.gamblingsearchfrontend.services.GamblingService
 import uk.gov.hmrc.gamblingsearchfrontend.views.html.SearchForRegisteredBusinessView
+import uk.gov.hmrc.http.UpstreamErrorResponse
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 
 import javax.inject.Inject
+import scala.concurrent.{ExecutionContext, Future}
 
 class SearchForRegisteredBusinessController @Inject() (
-  override val messagesApi: MessagesApi,
-  val controllerComponents: MessagesControllerComponents,
-  formProvider: PostcodeFormProvider,
-  view: SearchForRegisteredBusinessView
-) extends FrontendBaseController
+                                                        override val messagesApi: MessagesApi,
+                                                        val controllerComponents: MessagesControllerComponents,
+                                                        formProvider: PostcodeFormProvider,
+                                                        view: SearchForRegisteredBusinessView,
+                                                        gamblingService: GamblingService
+                                                      )(using ExecutionContext)
+  extends FrontendBaseController
     with I18nSupport {
 
   private val form     = formProvider()
   private val pageSize = 10
 
-  private val fakeResults: Map[String, Seq[RegisteredBusiness]] = Map(
-    "G5 8NP" -> Seq(
-      RegisteredBusiness("Business business (trading as betting 22)", "Springfield Quay, Glasgow, G5 8NP"),
-      RegisteredBusiness("Business business", "123 Goodge street, Springfield Quay, Glasgow, G5 8NP"),
-      RegisteredBusiness("Gambling 232", "Suite 25, Riverside Industrial Estate, 31 Broad Street, Morriston, Glasgow, G5 8NP")
-    ),
-    "G1 1AA" -> (1 to 25).map(i => RegisteredBusiness(s"Business $i", s"$i George Square, Glasgow, G1 1AA"))
-  )
-
-  def onPageLoad: Action[AnyContent] = Action { implicit request =>
+  def onPageLoad: Action[AnyContent] = Action.async { implicit request =>
     request.getQueryString("postcode") match {
-      case None           => Ok(view(form))
+      case None => Future.successful(Ok(view(form)))
       case Some(postcode) =>
         form
           .bind(Map("value" -> postcode))
           .fold(
-            formWithErrors => BadRequest(view(formWithErrors)),
-            validPostcode =>
-              fakeResults.getOrElse(validPostcode.toUpperCase, Nil) match {
-                case Nil     => Redirect(routes.PageNotFoundController.onPageLoad)
-                case results =>
-                  val requestedPage = request.getQueryString("page").flatMap(_.toIntOption).getOrElse(1)
-                  val totalPages    = PaginationParams(results.size, pageSize, 1).totalPages
-                  val pagination    = PaginationParams(results.size, pageSize, requestedPage.max(1).min(totalPages))
-                  val pageResults   = results.slice(pagination.firstRecord - 1, pagination.lastRecord)
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors))),
 
-                  Ok(view(form.fill(validPostcode), pageResults, pagination))
-              }
+            validPostcode => {
+              val requestedPage =
+                request.getQueryString("page")
+                  .flatMap(_.toIntOption)
+                  .getOrElse(1)
+                  .max(1)
+                  .min(100)
+
+              gamblingService
+                .getMGDBusinessSearch(
+                  "mgd",
+                  validPostcode.toUpperCase,
+                  pageSize,
+                  requestedPage
+                )
+                .map { response =>
+                  val results = response.items.map { item =>
+                    val name = (item.businessName, item.tradingName) match {
+                      case (Some(businessName), Some(tradingName)) =>
+                        s"$businessName (trading as $tradingName)"
+                      case (Some(businessName), None) =>
+                        businessName
+                      case (None, Some(tradingName)) =>
+                        tradingName
+                      case _ =>
+                        ""
+                    }
+
+                    RegisteredBusiness(name, item.address.getOrElse(""))
+                  }
+
+                  results match {
+                    case Nil => Redirect(routes.PageNotFoundController.onPageLoad)
+
+                    case _ =>
+                      val pagination = PaginationParams(response.totalRows.toInt, pageSize, requestedPage)
+
+                      Ok(view(form.fill(validPostcode), results, pagination))
+                  }
+                }
+                .recover {
+                  case e: UpstreamErrorResponse if e.statusCode == NOT_FOUND =>
+                    Redirect(routes.PageNotFoundController.onPageLoad)
+                }
+            }
           )
     }
   }
@@ -73,7 +104,11 @@ class SearchForRegisteredBusinessController @Inject() (
       .bindFromRequest()
       .fold(
         formWithErrors => BadRequest(view(formWithErrors)),
-        postcode => Redirect(routes.SearchForRegisteredBusinessController.onPageLoad.url, Map("postcode" -> Seq(postcode)))
+        postcode =>
+          Redirect(
+            routes.SearchForRegisteredBusinessController.onPageLoad.url,
+            Map("postcode" -> Seq(postcode))
+          )
       )
   }
 }
