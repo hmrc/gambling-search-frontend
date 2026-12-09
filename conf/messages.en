@@ -1,4 +1,4 @@
-service.name = The Machine Games Duty register
+service.name = Machine Games Duty register
 
 site.govuk = GOV.UK
 

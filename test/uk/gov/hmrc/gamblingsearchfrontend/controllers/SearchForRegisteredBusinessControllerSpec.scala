@@ -59,7 +59,10 @@ class SearchForRegisteredBusinessControllerSpec extends AnyFreeSpec with Matcher
 
         status(result) mustBe OK
         rowNames(result) mustBe Seq("Business business (trading as betting 22)", "Business business", "Gambling 232")
-        Jsoup.parse(contentAsString(result)).select(".govuk-pagination").size mustBe 0
+
+        val doc = Jsoup.parse(contentAsString(result))
+        doc.select(".govuk-pagination").size mustBe 0
+        doc.select("input#value").attr("value") mustBe "G5 8NP"
       }
 
       "must show the first 10 of 25 results on page 1 with pagination" in {
