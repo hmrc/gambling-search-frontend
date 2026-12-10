@@ -92,11 +92,7 @@ class SearchForRegisteredBusinessControllerSpec
                                  ): MGDBusinessSearch =
     MGDBusinessSearch(
       items = (from to to).map { i =>
-        MGDBusinessSearchItem(
-          businessName = Some(s"Business $i"),
-          tradingName = None,
-          address = Some(s"$i George Square, Glasgow, G1 1AA")
-        )
+        MGDBusinessSearchItem(businessName = Some(s"Business $i"), tradingName = None, address = Some(s"$i George Square, Glasgow, G1 1AA"))
       },
       totalRows = BigDecimal(25),
       searchDate = None
@@ -129,11 +125,7 @@ class SearchForRegisteredBusinessControllerSpec
 
       "must return OK with the results for a matching postcode, ignoring case" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("G5 8NP"),
-            eqTo(10),
-            eqTo(1)
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G5 8NP"), eqTo(10), eqTo(1)
           )(using any[HeaderCarrier]())
         ).thenReturn(Future.successful(matchingBusinesses))
 
@@ -144,19 +136,12 @@ class SearchForRegisteredBusinessControllerSpec
           "Business business",
           "Gambling 232"
         )
-        Jsoup.parse(contentAsString(result))
-          .select(".govuk-pagination")
-          .size mustBe 0
+        Jsoup.parse(contentAsString(result)).select(".govuk-pagination").size mustBe 0
       }
 
       "must show the first 10 of 25 results on page 1 with pagination" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("G1 1AA"),
-            eqTo(10),
-            eqTo(1)
-          )(using any[HeaderCarrier]())
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(1))(using any[HeaderCarrier]())
         ).thenReturn(Future.successful(paginatedBusinesses(1, 10)))
 
         val result = load("?postcode=G1+1AA")
@@ -170,11 +155,7 @@ class SearchForRegisteredBusinessControllerSpec
 
       "must show the requested page" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("G1 1AA"),
-            eqTo(10),
-            eqTo(3)
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(3)
           )(using any[HeaderCarrier]())
         ).thenReturn(Future.successful(paginatedBusinesses(21, 25)))
 
@@ -182,26 +163,16 @@ class SearchForRegisteredBusinessControllerSpec
         status(result) mustBe OK
         rowNames(result) mustBe (21 to 25).map(i => s"Business $i")
 
-        Jsoup.parse(contentAsString(result))
-          .select("#results-count")
-          .text mustBe "Displaying 21 to 25 of 25 records"
+        Jsoup.parse(contentAsString(result)).select("#results-count").text mustBe "Displaying 21 to 25 of 25 records"
       }
 
       "must redirect to page not found when the requested page has no results" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("G1 1AA"),
-            eqTo(10),
-            eqTo(99)
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(99)
           )(using any[HeaderCarrier]())
         ).thenReturn(
           Future.successful(
-            MGDBusinessSearch(
-              items = Seq.empty,
-              totalRows = BigDecimal(25),
-              searchDate = None
-            )
+            MGDBusinessSearch(items = Seq.empty, totalRows = BigDecimal(25), searchDate = None)
           )
         )
 
@@ -212,12 +183,7 @@ class SearchForRegisteredBusinessControllerSpec
 
       "must show the first page when the page is below 1 or not a number" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("G1 1AA"),
-            eqTo(10),
-            eqTo(1)
-          )(using any[HeaderCarrier]())
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(1))(using any[HeaderCarrier]())
         ).thenReturn(Future.successful(paginatedBusinesses(1, 10)))
 
         rowNames(load("?postcode=G1+1AA&page=0")) mustBe (1 to 10).map(i => s"Business $i")
@@ -226,12 +192,7 @@ class SearchForRegisteredBusinessControllerSpec
 
       "must redirect to page not found when no businesses are found" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("SW1A 1AA"),
-            eqTo(10),
-            eqTo(1)
-          )(using any[HeaderCarrier]())
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("SW1A 1AA"), eqTo(10), eqTo(1))(using any[HeaderCarrier]())
         ).thenReturn(
           Future.failed(
             UpstreamErrorResponse(
@@ -247,23 +208,8 @@ class SearchForRegisteredBusinessControllerSpec
       }
 
       "must redirect to page not found when the backend returns empty results" in {
-        when(
-          mockGamblingService.getMGDBusinessSearch(
-            eqTo("mgd"),
-            eqTo("SW1A 1AA"),
-            eqTo(10),
-            eqTo(1)
-          )(using any[HeaderCarrier]())
-        ).thenReturn(
-          Future.successful(
-            MGDBusinessSearch(
-              items = Seq.empty,
-              totalRows = BigDecimal(0),
-              searchDate = None
-            )
-          )
-        )
-
+        when(mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("SW1A 1AA"), eqTo(10), eqTo(1))(using any[HeaderCarrier]())
+        ).thenReturn(Future.successful(MGDBusinessSearch(items = Seq.empty, totalRows = BigDecimal(0), searchDate = None)))
         val result = load("?postcode=SW1A+1AA")
         status(result) mustBe SEE_OTHER
         redirectLocation(result).value mustBe routes.PageNotFoundController.onPageLoad.url
@@ -271,21 +217,15 @@ class SearchForRegisteredBusinessControllerSpec
 
       "must return BAD_REQUEST with the invalid error for a badly formatted postcode" in {
         val result = load("?postcode=NOTAPOSTCODE")
-
         status(result) mustBe BAD_REQUEST
-        Jsoup.parse(contentAsString(result))
-          .select(".govuk-error-summary")
-          .text must include("Enter a postcode in the correct format")
-
+        Jsoup.parse(contentAsString(result)).select(".govuk-error-summary").text must include("Enter a postcode in the correct format")
         verifyNoInteractions(mockGamblingService)
       }
     }
 
     "onSubmit" - {
-
       "must redirect to onPageLoad with the normalised postcode when a valid postcode is submitted" in {
         val result = search("  G1   1AA ")
-
         status(result) mustBe SEE_OTHER
         redirectLocation(result).value mustBe s"$url?postcode=G1+1AA"
         verifyNoInteractions(mockGamblingService)
@@ -295,10 +235,7 @@ class SearchForRegisteredBusinessControllerSpec
         val result = search("")
 
         status(result) mustBe BAD_REQUEST
-        Jsoup.parse(contentAsString(result))
-          .select(".govuk-error-summary")
-          .text must include("Enter postcode")
-
+        Jsoup.parse(contentAsString(result)).select(".govuk-error-summary").text must include("Enter postcode")
         verifyNoInteractions(mockGamblingService)
       }
 
@@ -312,6 +249,34 @@ class SearchForRegisteredBusinessControllerSpec
           .text must include("Enter a postcode in the correct format")
         verifyNoInteractions(mockGamblingService)
       }
+
+      "must display the trading name when business name is missing" in {
+        val response = MGDBusinessSearch(
+          items = Seq(MGDBusinessSearchItem(businessName = None, tradingName = Some("betting 22"), address = Some("Springfield Quay, Glasgow, G5 8NP"))),
+          totalRows = BigDecimal(1),
+          searchDate = None
+        )
+        when(mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G5 8NP"), eqTo(10), eqTo(1))(using any[HeaderCarrier]())).thenReturn(Future.successful(response))
+        val result = load("?postcode=G5+8NP")
+        status(result) mustBe OK
+        rowNames(result) mustBe Seq("betting 22")
+      }
+
+      "must display empty values when business name, trading name and address are missing" in {
+        val response = MGDBusinessSearch(
+          items = Seq(MGDBusinessSearchItem(businessName = None, tradingName = None, address = None)),
+          totalRows = BigDecimal(1),
+          searchDate = None
+        )
+        when(mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G5 8NP"), eqTo(10), eqTo(1))(using any[HeaderCarrier]())).thenReturn(Future.successful(response))
+        val result = load("?postcode=G5+8NP")
+        status(result) mustBe OK
+        val doc = Jsoup.parse(contentAsString(result))
+        doc.select("table tbody tr").size mustBe 1
+        doc.select("table tbody tr td:first-child").text mustBe ""
+        doc.select("table tbody tr td:nth-child(2)").text mustBe ""
+      }
+
     }
   }
 }

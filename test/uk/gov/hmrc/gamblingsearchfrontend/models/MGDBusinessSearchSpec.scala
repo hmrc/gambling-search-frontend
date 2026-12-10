@@ -50,42 +50,22 @@ class MGDBusinessSearchSpec extends AnyFreeSpec with Matchers {
 
   "MGDBusinessSearchItem" - {
 
-    "must serialize MGDBusinessSearchItem to JSON" in {
-      Json.toJson(businessItem) mustBe businessItemJson
-    }
-
-    "must deserialize JSON to MGDBusinessSearchItem" in {
-      businessItemJson.as[MGDBusinessSearchItem] mustBe businessItem
-    }
+    "must serialize MGDBusinessSearchItem to JSON" in {Json.toJson(businessItem) mustBe businessItemJson}
+    "must deserialize JSON to MGDBusinessSearchItem" in {businessItemJson.as[MGDBusinessSearchItem] mustBe businessItem}
 
     "must deserialize JSON when tradingName is missing" in {
-      val json = Json.obj(
-        "businessName" -> "Business business",
-        "address"      -> "Springfield Quay, Glasgow, G5 8NP"
-      )
-
-      json.as[MGDBusinessSearchItem] mustBe
-        businessItem.copy(tradingName = None)
+      val json = Json.obj("businessName" -> "Business business", "address"      -> "Springfield Quay, Glasgow, G5 8NP")
+      json.as[MGDBusinessSearchItem] mustBe businessItem.copy(tradingName = None)
     }
 
     "must deserialize JSON when businessName is missing" in {
-      val json = Json.obj(
-        "tradingName" -> "betting 22",
-        "address"     -> "Springfield Quay, Glasgow, G5 8NP"
-      )
-
-      json.as[MGDBusinessSearchItem] mustBe
-        businessItem.copy(businessName = None)
+      val json = Json.obj("tradingName" -> "betting 22", "address"     -> "Springfield Quay, Glasgow, G5 8NP")
+      json.as[MGDBusinessSearchItem] mustBe businessItem.copy(businessName = None)
     }
 
     "must deserialize JSON when address is missing" in {
-      val json = Json.obj(
-        "businessName" -> "Business business",
-        "tradingName"  -> "betting 22"
-      )
-
-      json.as[MGDBusinessSearchItem] mustBe
-        businessItem.copy(address = None)
+      val json = Json.obj("businessName" -> "Business business", "tradingName"  -> "betting 22")
+      json.as[MGDBusinessSearchItem] mustBe businessItem.copy(address = None)
     }
 
     "must deserialize JSON when all fields are missing" in {
@@ -108,8 +88,12 @@ class MGDBusinessSearchSpec extends AnyFreeSpec with Matchers {
 
     "must serialize without optional fields when they are None" in {
       val item = MGDBusinessSearchItem(None, None, None)
-
       Json.toJson(item) mustBe Json.obj()
+    }
+
+    "must fail deserialization when businessName has an invalid type" in {
+      val json = Json.obj("businessName" -> 123, "tradingName" -> "betting 22", "address" -> "Springfield Quay, Glasgow, G5 8NP")
+      json.validate[MGDBusinessSearchItem].isError mustBe true
     }
   }
 
@@ -124,27 +108,13 @@ class MGDBusinessSearchSpec extends AnyFreeSpec with Matchers {
     }
 
     "must deserialize JSON when searchDate is missing" in {
-      val json = Json.obj(
-        "items"     -> Json.arr(businessItemJson),
-        "totalRows" -> 26
-      )
-
-      json.as[MGDBusinessSearch] mustBe
-        businessSearch.copy(searchDate = None)
+      val json = Json.obj("items"     -> Json.arr(businessItemJson), "totalRows" -> 26)
+      json.as[MGDBusinessSearch] mustBe businessSearch.copy(searchDate = None)
     }
 
     "must deserialize JSON with empty items" in {
-      val json = Json.obj(
-        "items"      -> Json.arr(),
-        "totalRows"  -> 0,
-        "searchDate" -> "2026-12-09"
-      )
-
-      json.as[MGDBusinessSearch] mustBe MGDBusinessSearch(
-        items = Seq.empty,
-        totalRows = BigDecimal(0),
-        searchDate = Some(LocalDate.of(2026, 12, 9))
-      )
+      val json = Json.obj("items"      -> Json.arr(), "totalRows"  -> 0, "searchDate" -> "2026-12-09")
+      json.as[MGDBusinessSearch] mustBe MGDBusinessSearch(items = Seq.empty, totalRows = BigDecimal(0), searchDate = Some(LocalDate.of(2026, 12, 9)))
     }
 
     "must preserve totalRows independently of the number of items" in {
@@ -155,30 +125,32 @@ class MGDBusinessSearchSpec extends AnyFreeSpec with Matchers {
     }
 
     "must fail deserialization when totalRows is missing" in {
-      val json = Json.obj(
-        "items"      -> Json.arr(businessItemJson),
-        "searchDate" -> "2026-12-09"
-      )
-
+      val json = Json.obj("items"      -> Json.arr(businessItemJson), "searchDate" -> "2026-12-09")
       json.validate[MGDBusinessSearch].isError mustBe true
     }
 
     "must fail deserialization when items is missing" in {
-      val json = Json.obj(
-        "totalRows"  -> 26,
-        "searchDate" -> "2026-12-09"
-      )
-
+      val json = Json.obj("totalRows"  -> 26, "searchDate" -> "2026-12-09")
       json.validate[MGDBusinessSearch].isError mustBe true
     }
 
     "must fail deserialization when searchDate is invalid" in {
-      val json = Json.obj(
-        "items"      -> Json.arr(businessItemJson),
-        "totalRows"  -> 26,
-        "searchDate" -> "invalid-date"
-      )
+      val json = Json.obj("items"      -> Json.arr(businessItemJson), "totalRows"  -> 26, "searchDate" -> "invalid-date")
+      json.validate[MGDBusinessSearch].isError mustBe true
+    }
 
+    "must serialize without searchDate when it is None" in {
+      val response = businessSearch.copy(searchDate = None)
+      Json.toJson(response) mustBe Json.obj("items" -> Json.arr(businessItemJson), "totalRows" -> 26)
+    }
+
+    "must deserialize JSON when searchDate is null" in {
+      val json = Json.obj("items" -> Json.arr(businessItemJson), "totalRows" -> 26, "searchDate" -> play.api.libs.json.JsNull)
+      json.as[MGDBusinessSearch] mustBe businessSearch.copy(searchDate = None)
+    }
+
+    "must fail deserialization when totalRows has an invalid type" in {
+      val json = Json.obj("items" -> Json.arr(businessItemJson), "totalRows" -> "invalid", "searchDate" -> "2026-12-09")
       json.validate[MGDBusinessSearch].isError mustBe true
     }
   }
