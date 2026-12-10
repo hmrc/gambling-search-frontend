@@ -24,14 +24,14 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.Future
 
 @Singleton
-class GamblingService @Inject()(connector: GamblingConnector) {
+class GamblingService @Inject() (connector: GamblingConnector) {
 
   def getMGDBusinessSearch(
-                            regime: String,
-                            postCode: String,
-                            pageSize: Int,
-                            pageNo: Int
-                          )(using hc: HeaderCarrier): Future[MGDBusinessSearch] =
+    regime: String,
+    postCode: String,
+    pageSize: Int,
+    pageNo: Int
+  )(using hc: HeaderCarrier): Future[MGDBusinessSearch] =
     connector.getMGDBusinessSearch(
       regime,
       postCode,

@@ -27,18 +27,18 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class GamblingConnector @Inject() (
-                                    config: AppConfig,
-                                    httpClient: HttpClientV2
-                                  )(implicit ec: ExecutionContext) {
+  config: AppConfig,
+  httpClient: HttpClientV2
+)(implicit ec: ExecutionContext) {
 
   private val baseUrl = url"${config.gamblingBackendBaseUrl}/gambling"
 
   def getMGDBusinessSearch(
-                            regime: String,
-                            postCode: String,
-                            pageSize: Int,
-                            pageNo: Int
-                          )(using hc: HeaderCarrier): Future[MGDBusinessSearch] =
+    regime: String,
+    postCode: String,
+    pageSize: Int,
+    pageNo: Int
+  )(using hc: HeaderCarrier): Future[MGDBusinessSearch] =
     httpClient
       .get(url"$baseUrl/registered-business/$regime/$postCode?pageSize=$pageSize&pageNo=$pageNo")
       .execute[MGDBusinessSearch]

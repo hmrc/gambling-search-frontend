@@ -21,10 +21,10 @@ import play.api.libs.json.{Json, OFormat}
 import java.time.LocalDate
 
 final case class MGDBusinessSearchItem(
-                                        businessName: Option[String],
-                                        tradingName: Option[String],
-                                        address: Option[String]
-                                      )
+  businessName: Option[String],
+  tradingName: Option[String],
+  address: Option[String]
+)
 
 object MGDBusinessSearchItem {
   implicit val format: OFormat[MGDBusinessSearchItem] =
@@ -32,10 +32,10 @@ object MGDBusinessSearchItem {
 }
 
 final case class MGDBusinessSearch(
-                                    items: Seq[MGDBusinessSearchItem],
-                                    totalRows: BigDecimal,
-                                    searchDate: Option[LocalDate]
-                                  )
+  items: Seq[MGDBusinessSearchItem],
+  totalRows: BigDecimal,
+  searchDate: Option[LocalDate]
+)
 
 object MGDBusinessSearch {
   implicit val format: OFormat[MGDBusinessSearch] =

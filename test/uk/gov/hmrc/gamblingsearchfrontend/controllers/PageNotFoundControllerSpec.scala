@@ -40,7 +40,7 @@ class PageNotFoundControllerSpec extends AnyFreeSpec with Matchers with OptionVa
       doc.select("p").text must include("If you typed the web address, check it is correct.")
       link.attr("href") mustBe "https://www.gov.uk/find-hmrc-contacts/technical-support-with-hmrc-online-services"
       link.attr("target") mustBe "_blank"
-      link.attr("rel") must include("noreferrer")
+      link.attr("rel")     must include("noreferrer")
     }
   }
 }

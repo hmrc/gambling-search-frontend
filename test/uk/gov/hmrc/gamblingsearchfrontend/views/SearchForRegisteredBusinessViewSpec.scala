@@ -99,7 +99,10 @@ class SearchForRegisteredBusinessViewSpec extends AnyFreeSpec with Matchers with
         page.select("h2.govuk-heading-m").text mustBe "Registered businesses"
         page.select("table thead th").eachText.toArray mustBe Array("Business name", "Address")
         rows.size mustBe 2
-        rows.get(0).select("td").eachText.toArray mustBe Array("Business business", "123 Goodge street, Glasgow, G5 8NP")
+        rows.get(0).select("td").eachText.toArray mustBe Array(
+          "Business business",
+          "123 Goodge street, Glasgow, G5 8NP"
+        )
         rows.get(1).select("td").eachText.toArray mustBe Array("Gambling 232", "31 Broad Street, Glasgow, G5 8NP")
       }
 

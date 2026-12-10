@@ -29,10 +29,7 @@ import uk.gov.hmrc.http.HeaderCarrier
 import java.time.LocalDate
 import scala.concurrent.Future
 
-class GamblingServiceSpec extends AnyFreeSpec
-  with Matchers
-  with MockitoSugar
-  with ScalaFutures {
+class GamblingServiceSpec extends AnyFreeSpec with Matchers with MockitoSugar with ScalaFutures {
 
   implicit val hc: HeaderCarrier = HeaderCarrier()
 
@@ -45,11 +42,11 @@ class GamblingServiceSpec extends AnyFreeSpec
     items = Seq(
       MGDBusinessSearchItem(
         businessName = Some("Business business"),
-        tradingName  = Some("betting 22"),
-        address      = Some("Business address, SW1A 1AA")
+        tradingName = Some("betting 22"),
+        address = Some("Business address, SW1A 1AA")
       )
     ),
-    totalRows  = BigDecimal(26),
+    totalRows = BigDecimal(26),
     searchDate = Some(LocalDate.of(2026, 12, 9))
   )
 
@@ -60,13 +57,18 @@ class GamblingServiceSpec extends AnyFreeSpec
       "must delegate to the connector with the correct arguments and return its result" in {
         val mockConnector = mock[GamblingConnector]
 
-        when(mockConnector.getMGDBusinessSearch(
-          eqTo(regime), eqTo(postCode), eqTo(pageSize), eqTo(pageNo)
-        )(using any[HeaderCarrier]()))
+        when(
+          mockConnector.getMGDBusinessSearch(
+            eqTo(regime),
+            eqTo(postCode),
+            eqTo(pageSize),
+            eqTo(pageNo)
+          )(using any[HeaderCarrier]())
+        )
           .thenReturn(Future.successful(businessSearchResponse))
 
         val service = new GamblingService(mockConnector)
-        val result = service.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).futureValue
+        val result  = service.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).futureValue
 
         result mustEqual businessSearchResponse
       }
@@ -75,13 +77,18 @@ class GamblingServiceSpec extends AnyFreeSpec
         val mockConnector = mock[GamblingConnector]
         val otherPostCode = "TF1 5LU"
 
-        when(mockConnector.getMGDBusinessSearch(
-          eqTo(regime), eqTo(otherPostCode), eqTo(pageSize), eqTo(pageNo)
-        )(using any[HeaderCarrier]()))
+        when(
+          mockConnector.getMGDBusinessSearch(
+            eqTo(regime),
+            eqTo(otherPostCode),
+            eqTo(pageSize),
+            eqTo(pageNo)
+          )(using any[HeaderCarrier]())
+        )
           .thenReturn(Future.successful(businessSearchResponse))
 
         val service = new GamblingService(mockConnector)
-        val result = service.getMGDBusinessSearch(regime, otherPostCode, pageSize, pageNo).futureValue
+        val result  = service.getMGDBusinessSearch(regime, otherPostCode, pageSize, pageNo).futureValue
 
         result mustEqual businessSearchResponse
       }
@@ -91,28 +98,38 @@ class GamblingServiceSpec extends AnyFreeSpec
         val customPageSize = 5
         val customPageNo   = 3
 
-        when(mockConnector.getMGDBusinessSearch(
-          eqTo(regime), eqTo(postCode), eqTo(customPageSize), eqTo(customPageNo)
-        )(using any[HeaderCarrier]()))
+        when(
+          mockConnector.getMGDBusinessSearch(
+            eqTo(regime),
+            eqTo(postCode),
+            eqTo(customPageSize),
+            eqTo(customPageNo)
+          )(using any[HeaderCarrier]())
+        )
           .thenReturn(Future.successful(businessSearchResponse))
 
         val service = new GamblingService(mockConnector)
-        val result = service.getMGDBusinessSearch(regime, postCode, customPageSize, customPageNo).futureValue
+        val result  = service.getMGDBusinessSearch(regime, postCode, customPageSize, customPageNo).futureValue
 
         result mustEqual businessSearchResponse
       }
 
       "must propagate failures from the connector" in {
         val mockConnector = mock[GamblingConnector]
-        val exception = new RuntimeException("upstream failure")
+        val exception     = new RuntimeException("upstream failure")
 
-        when(mockConnector.getMGDBusinessSearch(
-          eqTo(regime), eqTo(postCode), eqTo(pageSize), eqTo(pageNo)
-        )(using any[HeaderCarrier]()))
+        when(
+          mockConnector.getMGDBusinessSearch(
+            eqTo(regime),
+            eqTo(postCode),
+            eqTo(pageSize),
+            eqTo(pageNo)
+          )(using any[HeaderCarrier]())
+        )
           .thenReturn(Future.failed(exception))
 
         val service = new GamblingService(mockConnector)
-        val result = service.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).failed.futureValue
+        val result  = service.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).failed.futureValue
 
         result mustEqual exception
       }

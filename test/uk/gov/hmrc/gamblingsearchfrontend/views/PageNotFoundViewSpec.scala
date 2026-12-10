@@ -45,7 +45,7 @@ class PageNotFoundViewSpec extends AnyFreeSpec with Matchers with GuiceOneAppPer
       doc.select("p").text must include("If you pasted the web address, check you copied the entire address.")
       link.attr("href") mustBe serviceDeskUrl
       link.attr("target") mustBe "_blank"
-      link.attr("rel") must include("noreferrer")
+      link.attr("rel")     must include("noreferrer")
     }
   }
 }

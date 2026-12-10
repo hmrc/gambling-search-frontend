@@ -29,7 +29,7 @@ import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
 import java.time.LocalDate
 
 class GamblingConnectorSpec
-  extends AnyFreeSpec
+    extends AnyFreeSpec
     with Matchers
     with WireMockSupport
     with ScalaFutures
@@ -100,7 +100,7 @@ class GamblingConnectorSpec
         val app = buildApp()
         running(app) {
           val connector = app.injector.instanceOf[GamblingConnector]
-          val result = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).futureValue
+          val result    = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).futureValue
 
           result mustEqual expectedResponse
         }
@@ -117,7 +117,7 @@ class GamblingConnectorSpec
         val app = buildApp()
         running(app) {
           val connector = app.injector.instanceOf[GamblingConnector]
-          val result = connector.getMGDBusinessSearch(regime, otherPostCode, pageSize, pageNo).futureValue
+          val result    = connector.getMGDBusinessSearch(regime, otherPostCode, pageSize, pageNo).futureValue
 
           result mustEqual expectedResponse
         }
@@ -128,14 +128,18 @@ class GamblingConnectorSpec
         val customPageNo   = 3
 
         stubFor(
-          get(urlEqualTo(s"/gambling/registered-business/$regime/SW1A%201AA?pageSize=$customPageSize&pageNo=$customPageNo"))
+          get(
+            urlEqualTo(
+              s"/gambling/registered-business/$regime/SW1A%201AA?pageSize=$customPageSize&pageNo=$customPageNo"
+            )
+          )
             .willReturn(okJson(responseJson))
         )
 
         val app = buildApp()
         running(app) {
           val connector = app.injector.instanceOf[GamblingConnector]
-          val result = connector.getMGDBusinessSearch(regime, postCode, customPageSize, customPageNo).futureValue
+          val result    = connector.getMGDBusinessSearch(regime, postCode, customPageSize, customPageNo).futureValue
 
           result mustEqual expectedResponse
         }
@@ -150,7 +154,7 @@ class GamblingConnectorSpec
         val app = buildApp()
         running(app) {
           val connector = app.injector.instanceOf[GamblingConnector]
-          val result = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).futureValue
+          val result    = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).futureValue
 
           result.items(1).tradingName mustBe None
           result.items.size mustBe 2
@@ -177,7 +181,7 @@ class GamblingConnectorSpec
         val app = buildApp()
         running(app) {
           val connector = app.injector.instanceOf[GamblingConnector]
-          val result = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).failed.futureValue
+          val result    = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).failed.futureValue
 
           result mustBe a[UpstreamErrorResponse]
           result.asInstanceOf[UpstreamErrorResponse].statusCode mustBe NOT_FOUND
@@ -203,7 +207,7 @@ class GamblingConnectorSpec
         val app = buildApp()
         running(app) {
           val connector = app.injector.instanceOf[GamblingConnector]
-          val result = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).failed.futureValue
+          val result    = connector.getMGDBusinessSearch(regime, postCode, pageSize, pageNo).failed.futureValue
 
           result mustBe a[UpstreamErrorResponse]
           result.asInstanceOf[UpstreamErrorResponse].statusCode mustBe INTERNAL_SERVER_ERROR

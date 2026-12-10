@@ -29,13 +29,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SearchForRegisteredBusinessController @Inject() (
-                                                        override val messagesApi: MessagesApi,
-                                                        val controllerComponents: MessagesControllerComponents,
-                                                        formProvider: PostcodeFormProvider,
-                                                        view: SearchForRegisteredBusinessView,
-                                                        gamblingService: GamblingService
-                                                      )(using ExecutionContext)
-  extends FrontendBaseController
+  override val messagesApi: MessagesApi,
+  val controllerComponents: MessagesControllerComponents,
+  formProvider: PostcodeFormProvider,
+  view: SearchForRegisteredBusinessView,
+  gamblingService: GamblingService
+)(using ExecutionContext)
+    extends FrontendBaseController
     with I18nSupport {
 
   private val form     = formProvider()
@@ -43,16 +43,16 @@ class SearchForRegisteredBusinessController @Inject() (
 
   def onPageLoad: Action[AnyContent] = Action.async { implicit request =>
     request.getQueryString("postcode") match {
-      case None => Future.successful(Ok(view(form)))
+      case None           => Future.successful(Ok(view(form)))
       case Some(postcode) =>
         form
           .bind(Map("value" -> postcode))
           .fold(
             formWithErrors => Future.successful(BadRequest(view(formWithErrors))),
-
             validPostcode => {
               val requestedPage =
-                request.getQueryString("page")
+                request
+                  .getQueryString("page")
                   .flatMap(_.toIntOption)
                   .getOrElse(1)
                   .max(1)
@@ -70,11 +70,11 @@ class SearchForRegisteredBusinessController @Inject() (
                     val name = (item.businessName, item.tradingName) match {
                       case (Some(businessName), Some(tradingName)) =>
                         s"$businessName (trading as $tradingName)"
-                      case (Some(businessName), None) =>
+                      case (Some(businessName), None)              =>
                         businessName
-                      case (None, Some(tradingName)) =>
+                      case (None, Some(tradingName))               =>
                         tradingName
-                      case _ =>
+                      case _                                       =>
                         ""
                     }
                     RegisteredBusiness(name, item.address.getOrElse(""))
