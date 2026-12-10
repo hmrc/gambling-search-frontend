@@ -28,39 +28,39 @@ bulletList: BulletList
 
 
 @layout(
-    pageTitle = Some(messages("searchNoResults.title")),
+    pageTitle = Some(titleNoForm("searchNoResults.title")),
     fullWidth = true,
     showBackLink = true,
     backLinkUrl = Some(SearchForRegisteredBusinessController.onPageLoad.url)
 ) {
 
-<div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
 
-            <span class="govuk-caption-l">
-                @messages("searchNoResults.caption")
-            </span>
+                    <span class="govuk-caption-l">
+                        @messages("searchNoResults.caption")
+                    </span>
 
-        @h1("searchNoResults.heading")
+                @h1("searchNoResults.heading")
 
-        <p class="govuk-body">
-            @messages("searchNoResults.p1", postcode)
-        </p>
+                <p class="govuk-body">
+                    @messages("searchNoResults.p1", postcode)
+                </p>
 
-        @p("searchNoResults.p2")
+                @p("searchNoResults.p2")
 
-        @bulletList(Seq(
-        "searchNoResults.bullet1",
-        "searchNoResults.bullet2",
-        "searchNoResults.bullet3"
-        ))
+                @bulletList(Seq(
+                        "searchNoResults.bullet1",
+                        "searchNoResults.bullet2",
+                        "searchNoResults.bullet3"
+                ))
 
-        <p class="govuk-body">
-            <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad">
-                @messages("site.searchAgain")
-            </a>
-        </p>
+                <p class="govuk-body">
+                    <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad">
+                        @messages("site.searchAgain")
+                    </a>
+                </p>
 
-    </div>
-</div>
+            </div>
+        </div>
 }
