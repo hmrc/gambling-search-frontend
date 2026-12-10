@@ -15,6 +15,8 @@ lazy val microservice = Project("gambling-search-frontend", file("."))
     scalacOptions += "-Wconf:msg=unused import&src=html/.*:s",
     PlayKeys.playDefaultPort := 10407,
     pipelineStages := Seq(gzip),
+    Compile / scalafmtOnCompile := true,
+    Test / scalafmtOnCompile := true,
     TwirlKeys.templateImports ++= Seq(
       "uk.gov.hmrc.govukfrontend.views.html.components._",
       "uk.gov.hmrc.gamblingsearchfrontend.views.ViewUtils._",
