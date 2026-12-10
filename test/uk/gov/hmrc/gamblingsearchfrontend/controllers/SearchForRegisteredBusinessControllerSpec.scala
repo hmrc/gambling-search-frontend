@@ -27,7 +27,11 @@ import play.api.test.Helpers.*
 
 import scala.concurrent.Future
 
-class SearchForRegisteredBusinessControllerSpec extends AnyFreeSpec with Matchers with OptionValues with GuiceOneAppPerSuite {
+class SearchForRegisteredBusinessControllerSpec
+    extends AnyFreeSpec
+    with Matchers
+    with OptionValues
+    with GuiceOneAppPerSuite {
 
   private val url = routes.SearchForRegisteredBusinessController.onPageLoad.url
 
@@ -100,7 +104,9 @@ class SearchForRegisteredBusinessControllerSpec extends AnyFreeSpec with Matcher
         val result = load("?postcode=NOTAPOSTCODE")
 
         status(result) mustBe BAD_REQUEST
-        Jsoup.parse(contentAsString(result)).select(".govuk-error-summary").text must include("Enter a postcode in the correct format")
+        Jsoup.parse(contentAsString(result)).select(".govuk-error-summary").text must include(
+          "Enter a postcode in the correct format"
+        )
       }
     }
 

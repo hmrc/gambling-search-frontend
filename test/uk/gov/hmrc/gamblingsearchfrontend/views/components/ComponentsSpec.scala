@@ -42,7 +42,9 @@ class ComponentsSpec extends AnyFreeSpec with Matchers with GuiceOneAppPerSuite 
     }
 
     "must render a custom class and id" in {
-      val el = Jsoup.parse(h1("pageNotFound.heading", classes = "govuk-heading-xl", id = Some("heading")).body).selectFirst("h1")
+      val el = Jsoup
+        .parse(h1("pageNotFound.heading", classes = "govuk-heading-xl", id = Some("heading")).body)
+        .selectFirst("h1")
 
       el.className mustBe "govuk-heading-xl"
       el.id mustBe "heading"
@@ -61,7 +63,10 @@ class ComponentsSpec extends AnyFreeSpec with Matchers with GuiceOneAppPerSuite 
     }
 
     "must render bold text" in {
-      Jsoup.parse(p("pageNotFound.p1", bold = true).body).selectFirst("p").hasClass("govuk-!-font-weight-bold") mustBe true
+      Jsoup
+        .parse(p("pageNotFound.p1", bold = true).body)
+        .selectFirst("p")
+        .hasClass("govuk-!-font-weight-bold") mustBe true
     }
   }
 
@@ -114,7 +119,9 @@ class ComponentsSpec extends AnyFreeSpec with Matchers with GuiceOneAppPerSuite 
     }
 
     "must omit the class and target when they are empty" in {
-      val link = Jsoup.parse(component(linkMessage = "link", linkUrl = "/url", linkClass = "", target = "").body).selectFirst("a")
+      val link = Jsoup
+        .parse(component(linkMessage = "link", linkUrl = "/url", linkClass = "", target = "").body)
+        .selectFirst("a")
 
       link.hasAttr("class") mustBe false
       link.hasAttr("target") mustBe false

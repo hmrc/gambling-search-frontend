@@ -40,7 +40,10 @@ class SearchForRegisteredBusinessController @Inject() (
     "G5 8NP" -> Seq(
       RegisteredBusiness("Business business (trading as betting 22)", "Springfield Quay, Glasgow, G5 8NP"),
       RegisteredBusiness("Business business", "123 Goodge street, Springfield Quay, Glasgow, G5 8NP"),
-      RegisteredBusiness("Gambling 232", "Suite 25, Riverside Industrial Estate, 31 Broad Street, Morriston, Glasgow, G5 8NP")
+      RegisteredBusiness(
+        "Gambling 232",
+        "Suite 25, Riverside Industrial Estate, 31 Broad Street, Morriston, Glasgow, G5 8NP"
+      )
     ),
     "G1 1AA" -> (1 to 25).map(i => RegisteredBusiness(s"Business $i", s"$i George Square, Glasgow, G1 1AA"))
   )
@@ -73,7 +76,8 @@ class SearchForRegisteredBusinessController @Inject() (
       .bindFromRequest()
       .fold(
         formWithErrors => BadRequest(view(formWithErrors)),
-        postcode => Redirect(routes.SearchForRegisteredBusinessController.onPageLoad.url, Map("postcode" -> Seq(postcode)))
+        postcode =>
+          Redirect(routes.SearchForRegisteredBusinessController.onPageLoad.url, Map("postcode" -> Seq(postcode)))
       )
   }
 }
