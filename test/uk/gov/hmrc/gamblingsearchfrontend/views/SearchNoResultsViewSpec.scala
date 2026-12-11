@@ -72,7 +72,9 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
       }
 
       "must render the Search again link" in {
-        val searchAgain = page.select("a.govuk-link").stream()
+        val searchAgain = page
+          .select("a.govuk-link")
+          .stream()
           .filter(_.text() == "Search again")
           .findFirst()
           .orElseThrow()
