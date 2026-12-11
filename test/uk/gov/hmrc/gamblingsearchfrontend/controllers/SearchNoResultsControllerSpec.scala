@@ -29,7 +29,7 @@ import scala.concurrent.Future
 
 class SearchNoResultsControllerSpec extends AnyFreeSpec with Matchers with OptionValues with GuiceOneAppPerSuite {
 
-  private val url = s"/gambling-search-frontend${routes.SearchNoResultsController.onPageLoad.url}"
+  private val url = "/gambling-search-frontend/no-results-found"
 
   private def load(query: String): Future[Result] =
     route(app, FakeRequest(GET, s"$url$query")).value

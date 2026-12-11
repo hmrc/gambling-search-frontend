@@ -1,0 +1,242 @@
+[info] welcome to sbt 1.10.10 (Eclipse Adoptium Java 21.0.13)
+[info] loading global plugins from /Users/rajan.a.patel/.sbt/1.0/plugins
+[info] loading settings for project gambling-search-frontend-build from plugins.sbt...
+[info] loading project definition from /Users/rajan.a.patel/IdeaProjects/gambling-search-frontend/project
+[info] SbtAutoBuildPlugin - adding projectSettings
+[info] loading settings for project gambling-search-frontend from build.sbt...
+[info] SbtAutoBuildPlugin - adding projectSettings
+[info] SbtAutoBuildPlugin - adding global settings
+[info] SbtAutoBuildPlugin - repository is marked public. Licence headers will be added to all source files
+[info] SbtAutoBuildPlugin - repository is marked public. Licence headers will be added to all source files
+[info]   __              __
+[info]   \ \     ____   / /____ _ __  __
+[info]    \ \   / __ \ / // __ `// / / /
+[info]    / /  / /_/ // // /_/ // /_/ /
+[info]   /_/  / .___//_/ \__,_/ \__, /
+[info]       /_/               /____/
+[info] 
+[info] Version 3.0.10 running Java 21.0.13
+[info] 
+[info] Play is run entirely by the community. Please consider contributing and/or donating:
+[info] https://www.playframework.com/sponsors
+[info] 
+[info] sbt-sass-compiler: Checking for Sass files needing compilation
+[info] sbt-sass-compiler: No changes to Sass files, sbt-sass-compiler skipping compilation
+[info] compiling 43 Scala sources and 2 Java sources to /Users/rajan.a.patel/IdeaProjects/gambling-search-frontend/target/scala-3.3.6/classes ...
+[info] done compiling
+[info] compiling 11 Scala sources to /Users/rajan.a.patel/IdeaProjects/gambling-search-frontend/target/scala-3.3.6/test-classes ...
+[info] done compiling
+20:14:41,181 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.6.4
+20:14:41,181 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6194d5aa - No custom configurators were discovered as a service.
+20:14:41,181 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6194d5aa - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+20:14:41,182 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6194d5aa - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+20:14:41,185 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+20:14:41,187 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/Users/rajan.a.patel/IdeaProjects/gambling-search-frontend/target/scala-3.3.6/classes/logback.xml]
+20:14:41,230 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set.
+20:14:41,237 |-INFO in ch.qos.logback.classic.model.processor.CallerInstructionLogic@5851f1db - No contradictions in caller extraction instruction were detected
+20:14:41,238 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [FILE]
+20:14:41,238 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.FileAppender]
+20:14:41,265 |-INFO in ch.qos.logback.core.FileAppender[FILE] - File property is set to [logs/gambling-search-frontend.log]
+20:14:41,266 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [STDOUT]
+20:14:41,266 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+20:14:41,267 |-INFO in ch.qos.logback.core.ConsoleAppender[STDOUT] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+20:14:41,267 |-INFO in ch.qos.logback.core.ConsoleAppender[STDOUT] - console in production environments, especially in high volume systems.
+20:14:41,267 |-INFO in ch.qos.logback.core.ConsoleAppender[STDOUT] - See also https://logback.qos.ch/codes.html#slowConsole
+20:14:41,268 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [CONNECTOR_LOG_FILE] not referenced. Skipping further processing.
+20:14:41,268 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.google.inject] to INFO
+20:14:41,268 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [uk.gov] to INFO
+20:14:41,268 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [application] to DEBUG
+20:14:41,268 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [connector] to TRACE
+20:14:41,268 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [STDOUT] to Logger[connector]
+20:14:41,268 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+20:14:41,268 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[ROOT]
+20:14:41,268 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [STDOUT] to Logger[ROOT]
+20:14:41,269 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@71168de6 - End of configuration.
+20:14:41,269 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2a324782 - Registering current configuration as safe fallback point
+20:14:41,272 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6194d5aa - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 87 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+2026-12-11 20:14:41,325 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:41,845 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:41,950 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:42,196 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:42,274 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] PageNotFoundViewSpec:
+[info] PageNotFoundView
+[info] - must render the page with correct heading and service desk link
+2026-12-11 20:14:42,512 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+[info] PostcodeFormProviderSpec:
+[info] PostcodeFormProvider
+[info] - must bind a valid postcode
+[info] - must trim and collapse whitespace before validating
+[info] - must return the required error when the value is missing, empty or only spaces
+[info] - must return the invalid error for a badly formatted postcode
+[info] - must unbind the value
+2026-12-11 20:14:42,550 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:42,598 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:42,603 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:42,634 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:42,647 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] SearchNoResultsViewSpec:
+[info] SearchNoResultsView
+[info]   when showing the no results page
+[info]   - must render the correct title and heading
+[info]   - must display the searched postcode
+[info]   - must render the postcode guidance text
+[info]   - must render the Back link outside the main content
+[info]   - must render the Search again link
+[info]   - must render the English/Welsh language toggle
+2026-12-11 20:14:42,682 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+2026-12-11 20:14:42,693 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:42,783 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:42,792 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:42,815 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:42,824 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] LayoutSpec:
+[info] Layout
+[info] - must wrap content in the two-thirds column by default
+[info] - must not wrap content when fullWidth is true
+[info] ErrorTemplate
+[info] - must render the title, heading and message
+2026-12-11 20:14:42,918 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+2026-12-11 20:14:42,933 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:43,168 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:43,209 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:43,255 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:43,268 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] SearchForRegisteredBusinessViewSpec:
+[info] SearchForRegisteredBusinessView
+[info]   when showing the initial search page
+[info]   - must render the correct title and heading
+[info]   - must render the guidance text and bullet points
+[info]   - must render the postcode input, label and search button inside a form posting to onSubmit
+[info]   - must not render results, errors or a back link
+[info]   - must render the English/Welsh language toggle
+[info]   when showing results
+[info]   - must render the results table with caption, headers and one row per business
+[info]   - must split the business name and address columns equally
+[info]   - must keep the searched postcode in the input
+[info]   - must not render the record count or pagination when there are 10 or fewer results
+[info]   when showing a page of more than 10 results
+[info]   - must render the record count above the table
+[info]   - must render pagination links carrying the encoded postcode and page number
+[info]   when the form has errors
+[info]   - must prefix the title with Error:
+[info]   - must render the error summary linking to the input and the inline error
+2026-12-11 20:14:44,027 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+2026-12-11 20:14:44,038 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+[info] SearchNoResultsControllerSpec:
+2026-12-11 20:14:44,106 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:44,110 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-4] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:44,126 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:44,134 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] SearchNoResults Controller
+[info]   onPageLoad
+2026-12-11 20:14:44,239 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-7] rid=[govuk-tax-99ca1295-b88d-4288-a302-90e0469eb523] user=[] message=[GET /gambling-search-frontend/gambling-search-frontend/no-results-found?postcode=SW1A+1AA 404 48ms] 
+[info]   - must return OK and display the searched postcode *** FAILED ***
+[info]     404 was not equal to 200 (SearchNoResultsControllerSpec.scala:44)
+2026-12-11 20:14:44,297 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-5] rid=[govuk-tax-50ae3339-3b03-4987-b40f-1516d639aef7] user=[] message=[GET /gambling-search-frontend/gambling-search-frontend/no-results-found?postcode=SW1A+1AA 404 5ms] 
+[info]   - must display the search again link *** FAILED ***
+[info]     404 was not equal to 200 (SearchNoResultsControllerSpec.scala:55)
+2026-12-11 20:14:44,307 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-7] rid=[govuk-tax-668fc2e2-fa3d-4c1a-9c68-ce832a316f29] user=[] message=[GET /gambling-search-frontend/gambling-search-frontend/no-results-found 404 6ms] 
+[info]   - must redirect to the search page when no postcode is provided *** FAILED ***
+[info]     404 was not equal to 303 (SearchNoResultsControllerSpec.scala:65)
+2026-12-11 20:14:44,310 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-13] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+[info] SearchForRegisteredBusinessControllerSpec:
+2026-12-11 20:14:44,331 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[govuk-tax-668fc2e2-fa3d-4c1a-9c68-ce832a316f29] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:44,370 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[govuk-tax-668fc2e2-fa3d-4c1a-9c68-ce832a316f29] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:44,374 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-5] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:44,394 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[govuk-tax-668fc2e2-fa3d-4c1a-9c68-ce832a316f29] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:44,401 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[govuk-tax-668fc2e2-fa3d-4c1a-9c68-ce832a316f29] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] SearchForRegisteredBusiness Controller
+[info]   onPageLoad
+2026-12-11 20:14:44,424 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-12] rid=[govuk-tax-a832ce22-6006-487d-ad6f-daaf0c2e6e98] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business 200 12ms] 
+[info]   - must return OK with the search box and no results when there is no postcode
+2026-12-11 20:14:44,437 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-13] rid=[govuk-tax-5d119103-4216-4de5-a5c9-f4cf2c0a6fef] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=g5+8np 200 7ms] 
+[info]   - must return OK with the results for a matching postcode, ignoring case
+2026-12-11 20:14:44,449 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-7] rid=[govuk-tax-0957cedb-bd9d-469e-86c5-a20a38620e33] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=G1+1AA 200 5ms] 
+[info]   - must show the first 10 of 25 results on page 1 with pagination
+2026-12-11 20:14:44,460 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-9] rid=[govuk-tax-3b7abaff-2318-4723-a578-7f9990fd5469] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=G1+1AA&page=3 200 4ms] 
+[info]   - must show the requested page
+2026-12-11 20:14:44,468 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-11] rid=[govuk-tax-e252469c-40bc-469f-ab15-6f52a4237ab6] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=G1+1AA&page=99 200 4ms] 
+[info]   - must show the last page when the page is past the end
+2026-12-11 20:14:44,478 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-5] rid=[govuk-tax-13e33bde-ef60-4a9d-a9d3-28384408e196] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=G1+1AA&page=0 200 4ms] 
+2026-12-11 20:14:44,485 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-7] rid=[govuk-tax-81d59688-880a-4fcb-8735-5b4639bc7eab] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=G1+1AA&page=abc 200 4ms] 
+[info]   - must show the first page when the page is below 1 or not a number
+2026-12-11 20:14:44,491 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-9] rid=[govuk-tax-35f20ceb-ec33-4753-bdc1-804cb3562435] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=SW1A+1AA 303 2ms] 
+[info]   - must redirect to page not found when no businesses are found
+2026-12-11 20:14:44,496 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-5] rid=[govuk-tax-71fa4825-7ff9-4931-a177-8b7b77421017] user=[] message=[GET /gambling-search-frontend/search-for-machine-games-duty-registered-business?postcode=NOTAPOSTCODE 400 3ms] 
+[info]   - must return BAD_REQUEST with the invalid error for a badly formatted postcode
+[info]   onSubmit
+2026-12-11 20:14:44,536 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-12] rid=[govuk-tax-957ec842-2301-466d-a06d-ed98dd870b86] user=[] message=[POST /gambling-search-frontend/search-for-machine-games-duty-registered-business 303 35ms] 
+[info]   - must redirect to onPageLoad with the normalised postcode when a valid postcode is submitted
+2026-12-11 20:14:44,543 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-5] rid=[govuk-tax-3aa5356e-99af-4fe4-a1f2-2011696fc686] user=[] message=[POST /gambling-search-frontend/search-for-machine-games-duty-registered-business 400 5ms] 
+[info]   - must return BAD_REQUEST with the required error when the postcode is empty
+2026-12-11 20:14:44,549 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-5] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[POST /gambling-search-frontend/search-for-machine-games-duty-registered-business 400 4ms] 
+[info]   - must return BAD_REQUEST with the invalid error when the postcode is badly formatted
+2026-12-11 20:14:44,551 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-6] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+2026-12-11 20:14:44,556 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:44,581 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:44,585 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-6] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:44,598 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:44,606 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] ErrorHandlerSpec:
+[info] standardErrorTemplate
+[info] - must render HTML
+2026-12-11 20:14:44,613 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-6] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+2026-12-11 20:14:44,617 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:44,640 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:44,644 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-4] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:44,655 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:44,665 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] ComponentsSpec:
+[info] H1
+[info] - must render the message with default classes and no id
+[info] - must render a custom class and id
+[info] Paragraph
+[info] - must render the message with the govuk-body class
+[info] - must render bold text
+[info] BulletList
+[info] - must render each item as a bullet with no id by default
+[info] - must render an id
+[info] ParagraphMessageWithLink
+[info] - must render just a link using the defaults
+[info] - must render surrounding text, rel, id and a full stop
+[info] - must omit the class and target when they are empty
+[info] - must render a disabled span instead of a link when maxLimit is reached
+[info] - must render a disabled span without a class when linkClass is empty
+[info] Pagination
+[info] - must render nothing when there is only one page
+[info] - must render page links with the current page marked and accessible labels
+[info] - must render previous and next links on a middle page
+[info] - must omit previous on the first page and next on the last page
+2026-12-11 20:14:44,679 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-4] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+[info] PageNotFoundControllerSpec:
+2026-12-11 20:14:44,685 level=[[34mINFO[0;39m] logger=[play.api.http.HttpErrorHandlerExceptions] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Registering exception handler: guice-provision-exception-handler] 
+2026-12-11 20:14:44,717 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.graphite.DisabledGraphiteReporting] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Graphite metrics disabled] 
+2026-12-11 20:14:44,720 level=[[34mINFO[0;39m] logger=[org.apache.pekko.event.slf4j.Slf4jLogger] thread=[application-pekko.actor.default-dispatcher-6] rid=[] user=[] message=[Slf4jLogger started] 
+2026-12-11 20:14:44,731 level=[[31mWARN[0;39m] logger=[uk.gov.hmrc.play.bootstrap.audit.DisabledDatastreamMetricsProvider] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[DatastreamMetrics have been disabled since metrics are disabled: ENABLE IN ALL TESTING + PRODUCTION ENVIRONMENTS] 
+2026-12-11 20:14:44,737 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.CacheControlFilter] thread=[pool-1-thread-1] rid=[govuk-tax-e23158e2-c15c-4526-9371-af7735dcba31] user=[] message=[Will allow caching of content types starting with: image/, text/css, application/javascript] 
+[info] PageNotFound Controller
+2026-12-11 20:14:44,743 level=[[34mINFO[0;39m] logger=[uk.gov.hmrc.play.bootstrap.filters.DefaultLoggingFilter] thread=[application-pekko.actor.default-dispatcher-6] rid=[govuk-tax-583e7dbb-1fe7-46d8-a7c7-003aeaa96df0] user=[] message=[GET /gambling-search-frontend/page-not-found 200 2ms] 
+[info] - must return OK and the correct view for a GET
+2026-12-11 20:14:44,745 level=[[34mINFO[0;39m] logger=[org.apache.pekko.actor.CoordinatedShutdown] thread=[application-pekko.actor.default-dispatcher-8] rid=[] user=[] message=[Running CoordinatedShutdown with reason [ApplicationStoppedReason]] 
+[info] PaginationParamsSpec:
+[info] PaginationParams
+[info]   when totalRecords is 0
+[info]   - must have totalPages, firstRecord and lastRecord of 0
+[info]   when all records fit on one page
+[info]   - must have one page from the first record to the last
+[info]   when records span multiple pages
+[info]   - must compute totalPages by ceiling division
+[info]   - must compute the record range for a middle page
+[info]   - must cap lastRecord at totalRecords on a partial last page
+[info]   - must handle records dividing evenly by page size
+[info] Run completed in 4 seconds, 352 milliseconds.
+[info] Total number of tests run: 65
+[info] Suites: completed 11, aborted 0
+[info] Tests: succeeded 62, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchNoResultsControllerSpec
+[error] (Test / test) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 13 s, completed 11 Dec 2026, 20:14:44
