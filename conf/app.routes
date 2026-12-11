@@ -7,4 +7,4 @@ GET        /page-not-found                                        uk.gov.hmrc.ga
 GET        /search-for-machine-games-duty-registered-business     uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchForRegisteredBusinessController.onPageLoad
 POST       /search-for-machine-games-duty-registered-business     uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchForRegisteredBusinessController.onSubmit
 
-GET        /manage-your-details/no-results-found                  uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchNoResultsController.onPageLoad
+GET        /no-results-found                                      uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchNoResultsController.onPageLoad

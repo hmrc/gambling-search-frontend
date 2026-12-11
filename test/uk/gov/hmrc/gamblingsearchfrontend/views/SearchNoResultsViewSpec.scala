@@ -43,28 +43,22 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
       val page = parse(view("SW1A 1AA"))
 
       "must render the correct title and heading" in {
-        page.title mustBe "No results found - Manage your gambling tax - GOV.UK"
+        page.title mustBe "No results found - Machine Games Duty register - GOV.UK"
         page.select("h1").text mustBe "No results found"
-      }
-
-      "must render the caption" in {
-        page.select(".govuk-caption-l").text mustBe "Manage your details"
       }
 
       "must display the searched postcode" in {
         page.select("p.govuk-body").eachText must contain(
-          "There are no results for \"SW1A 1AA\"."
+          "There are no businesses found for \"SW1A 1AA\"."
         )
       }
 
-      "must render the guidance text and bullet points" in {
-        page.select("p.govuk-body").eachText must contain("You can try:")
-
-        page.select("ul.govuk-list--bullet li").eachText.toArray mustBe Array(
-          "checking the spelling/registration number",
-          "using fewer words",
-          "using different keywords"
+      "must render the postcode guidance text" in {
+        page.select("p.govuk-body").eachText must contain(
+          "You can try checking the postcode."
         )
+
+        page.select("ul.govuk-list--bullet li").size mustBe 0
       }
 
       "must render the Back link outside the main content" in {

@@ -39,11 +39,9 @@ searchForRegisteredBusiness.results.th.name = Business name
 searchForRegisteredBusiness.results.th.address = Address
 
 searchNoResults.title = No results found
-searchNoResults.caption = Manage your details
 searchNoResults.heading = No results found
-searchNoResults.p1 = There are no results for "{0}".
-searchNoResults.p2 = You can try:
-searchNoResults.bullet1 = checking the spelling/registration number
-searchNoResults.bullet2 = using fewer words
-searchNoResults.bullet3 = using different keywords
-searchNoResults.searchAgain = Search again
+searchNoResults.p1 = There are no businesses found for "{0}".
+searchNoResults.p2 = You can try checking the postcode.
+searchNoResults.p3 = If you are searching for a non-UK postcode, you should
+searchNoResults.p4 = for their details.
+searchNoResults.serviceName = Machine Games Duty register

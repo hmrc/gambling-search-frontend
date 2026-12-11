@@ -46,7 +46,7 @@ class SearchNoResultsControllerSpec extends AnyFreeSpec with Matchers with Optio
         val doc = Jsoup.parse(contentAsString(result))
 
         doc.select("h1").text mustBe "No results found"
-        doc.select(".govuk-body").text must include("There are no results for \"SW1A 1AA\".")
+        doc.select(".govuk-body").text must include("There are no businesses found for \"SW1A 1AA\".")
       }
 
       "must display the search again link" in {

@@ -21,14 +21,15 @@
 layout: Layout,
 h1: H1,
 p: Paragraph,
-bulletList: BulletList
 )
 
 @(postcode: String)(implicit request: Request[_], messages: Messages)
 
 
 @layout(
-    pageTitle = Some(titleNoForm("searchNoResults.title")),
+pageTitle = Some(
+    s"${messages("searchNoResults.title")} - ${messages("searchNoResults.serviceName")} - ${messages("site.govuk")}"
+),
     fullWidth = true,
     showBackLink = true,
     backLinkUrl = Some(SearchForRegisteredBusinessController.onPageLoad.url)
@@ -37,10 +38,6 @@ bulletList: BulletList
         <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
 
-                    <span class="govuk-caption-l">
-                        @messages("searchNoResults.caption")
-                    </span>
-
                 @h1("searchNoResults.heading")
 
                 <p class="govuk-body">
@@ -48,12 +45,6 @@ bulletList: BulletList
                 </p>
 
                 @p("searchNoResults.p2")
-
-                @bulletList(Seq(
-                        "searchNoResults.bullet1",
-                        "searchNoResults.bullet2",
-                        "searchNoResults.bullet3"
-                ))
 
                 <p class="govuk-body">
                     <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad">
