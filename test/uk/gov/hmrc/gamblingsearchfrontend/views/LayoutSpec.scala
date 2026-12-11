@@ -39,7 +39,7 @@ class LayoutSpec extends AnyFreeSpec with Matchers with GuiceOneAppPerSuite {
       val doc = Jsoup.parse(layout(Some("Title"))(content).body)
 
       doc.title mustBe "Title"
-      doc.select(".govuk-header, .govuk-service-navigation").text must include("Manage your gambling tax")
+      doc.select(".govuk-header, .govuk-service-navigation").text must include("Machine Games Duty register")
       doc.select(".govuk-grid-column-two-thirds #content").size mustBe 1
     }
 

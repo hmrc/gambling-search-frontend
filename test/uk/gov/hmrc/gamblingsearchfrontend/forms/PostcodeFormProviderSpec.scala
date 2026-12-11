@@ -30,9 +30,9 @@ class PostcodeFormProviderSpec extends AnyFreeSpec with Matchers {
 
   "PostcodeFormProvider" - {
 
-    "must bind a valid postcode" in {
+    "must bind a valid postcode, converting it to upper case" in {
       form.bind(Map("value" -> "G5 8NP")).value mustBe Some("G5 8NP")
-      form.bind(Map("value" -> "sw1a 1aa")).value mustBe Some("sw1a 1aa")
+      form.bind(Map("value" -> "sw1a 1aa")).value mustBe Some("SW1A 1AA")
     }
 
     "must trim and collapse whitespace before validating" in {
@@ -45,11 +45,10 @@ class PostcodeFormProviderSpec extends AnyFreeSpec with Matchers {
       errors("   ") mustBe Seq(requiredKey)
     }
 
-    "must return the invalid error for a badly formatted postcode" in {
+    "must return the invalid error for a badly formatted postcode" in
       Seq("G58NP", "12345", "G5 8N", "GGG5 8NP", "G5 8NP!").foreach { invalid =>
         errors(invalid) mustBe Seq(invalidKey)
       }
-    }
 
     "must unbind the value" in {
       form.fill("G5 8NP").data mustBe Map("value" -> "G5 8NP")

@@ -1,4 +1,4 @@
-service.name = Manage your gambling tax
+service.name = Machine Games Duty register
 
 site.govuk = GOV.UK
 
@@ -34,7 +34,7 @@ searchForRegisteredBusiness.button = Search
 searchForRegisteredBusiness.error.required = Enter postcode
 searchForRegisteredBusiness.error.invalid = Enter a postcode in the correct format
 searchForRegisteredBusiness.pagination.displaying = Displaying {0} to {1} of {2} records
-searchForRegisteredBusiness.results.caption = Registered businesses
+searchForRegisteredBusiness.results.heading = Registered businesses
 searchForRegisteredBusiness.results.th.name = Business name
 searchForRegisteredBusiness.results.th.address = Address
 

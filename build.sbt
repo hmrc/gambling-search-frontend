@@ -13,7 +13,10 @@ lazy val microservice = Project("gambling-search-frontend", file("."))
     // suppress warnings in generated routes files
     scalacOptions += "-Wconf:src=routes/.*:s",
     scalacOptions += "-Wconf:msg=unused import&src=html/.*:s",
+    PlayKeys.playDefaultPort := 10407,
     pipelineStages := Seq(gzip),
+    Compile / scalafmtOnCompile := true,
+    Test / scalafmtOnCompile := true,
     TwirlKeys.templateImports ++= Seq(
       "uk.gov.hmrc.govukfrontend.views.html.components._",
       "uk.gov.hmrc.gamblingsearchfrontend.views.ViewUtils._",

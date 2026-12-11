@@ -39,13 +39,13 @@ class PageNotFoundViewSpec extends AnyFreeSpec with Matchers with GuiceOneAppPer
       val doc  = Jsoup.parse(view(serviceDeskUrl).body)
       val link = doc.select("#service-desk-link")
 
-      doc.title mustBe "Page not found - Manage your gambling tax - GOV.UK"
+      doc.title mustBe "Page not found - Machine Games Duty register - GOV.UK"
       doc.select("h1").text mustBe "Page not found"
       doc.select("p").text must include("If you typed the web address, check it is correct.")
       doc.select("p").text must include("If you pasted the web address, check you copied the entire address.")
       link.attr("href") mustBe serviceDeskUrl
       link.attr("target") mustBe "_blank"
-      link.attr("rel") must include("noreferrer")
+      link.attr("rel")     must include("noreferrer")
     }
   }
 }

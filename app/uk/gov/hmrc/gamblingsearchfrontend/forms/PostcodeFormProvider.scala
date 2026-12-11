@@ -29,7 +29,7 @@ class PostcodeFormProvider @Inject() extends Mappings {
   def apply(): Form[String] =
     Form(
       "value" -> text("searchForRegisteredBusiness.error.required")
-        .transform(normaliseSpaces, identity)
+        .transform(s => normaliseSpaces(s).toUpperCase, identity)
         .verifying(regexp(postcodeRegex, "searchForRegisteredBusiness.error.invalid"))
     )
 }
