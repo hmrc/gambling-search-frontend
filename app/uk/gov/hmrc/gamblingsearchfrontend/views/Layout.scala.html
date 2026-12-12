@@ -17,13 +17,19 @@
 @import uk.gov.hmrc.gamblingsearchfrontend.config.AppConfig
 @import uk.gov.hmrc.hmrcfrontend.views.html.helpers.HmrcStandardPage
 @import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage.{HmrcStandardPageParams, TemplateOverrides}
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.backlink.BackLink
 
 @this(
   appConfig: AppConfig,
   hmrcStandardPage: HmrcStandardPage
 )
 
-@(pageTitle: Option[String], fullWidth: Boolean = false)(contentBlock: Html)(implicit request: RequestHeader, messages: Messages)
+@(
+pageTitle: Option[String],
+fullWidth: Boolean = false,
+showBackLink: Boolean = false,
+backLinkUrl: Option[String] = None
+)(contentBlock: Html)(implicit request: RequestHeader, messages: Messages)
 
 @hmrcStandardPage(
   HmrcStandardPageParams(
@@ -31,7 +37,12 @@
     templateOverrides = TemplateOverrides(
       mainContentLayout = if(fullWidth) Some((content: Html) => content) else None
     ),
-    isWelshTranslationAvailable = appConfig.welshLanguageSupportEnabled
+    isWelshTranslationAvailable = appConfig.welshLanguageSupportEnabled,
+    backLink = if(showBackLink) Some(
+      backLinkUrl.fold(BackLink.mimicsBrowserBackButtonViaJavaScript)(
+        url => BackLink.withDefaultText(href = url)
+      )
+    ) else None
   )
 )(contentBlock)
 

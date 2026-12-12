@@ -6,3 +6,5 @@ GET        /assets/*file                                          controllers.As
 GET        /page-not-found                                        uk.gov.hmrc.gamblingsearchfrontend.controllers.PageNotFoundController.onPageLoad
 GET        /search-for-machine-games-duty-registered-business     uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchForRegisteredBusinessController.onPageLoad
 POST       /search-for-machine-games-duty-registered-business     uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchForRegisteredBusinessController.onSubmit
+
+GET        /no-results-found                                      uk.gov.hmrc.gamblingsearchfrontend.controllers.SearchNoResultsController.onPageLoad

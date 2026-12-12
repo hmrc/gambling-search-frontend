@@ -2,6 +2,9 @@ service.name = Machine Games Duty register
 
 site.govuk = GOV.UK
 
+site.back = Back
+site.searchAgain = Search again
+site.contactHmrc = Contact HMRC
 site.pagination.landmark = Pagination
 site.pagination.item = Page {0}
 site.pagination.page = page
@@ -34,3 +37,12 @@ searchForRegisteredBusiness.pagination.displaying = Displaying {0} to {1} of {2}
 searchForRegisteredBusiness.results.heading = Registered businesses
 searchForRegisteredBusiness.results.th.name = Business name
 searchForRegisteredBusiness.results.th.address = Address
+
+searchNoResults.title = No results found
+searchNoResults.heading = No results found
+searchNoResults.p1 = There are no businesses found for "{0}".
+searchNoResults.p2 = You can try checking the postcode.
+searchNoResults.p3 = If you are searching for a non-UK postcode, you should
+searchNoResults.p4 = for their details.
+searchNoResults.serviceName = Machine Games Duty register
+searchNoResults.contactHmrc = contact HMRC (opens in new tab)
