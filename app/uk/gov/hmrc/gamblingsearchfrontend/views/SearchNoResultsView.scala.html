@@ -47,6 +47,18 @@ pageTitle = Some(
                 @p("searchNoResults.p2")
 
                 <p class="govuk-body">
+                    @messages("searchNoResults.p3")
+                    @* TODO: Confirm the Contact HMRC URL and replace the placeholder href. *@
+                    <a class="govuk-link"
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        @messages("searchNoResults.contactHmrc")
+                    </a>
+                    @messages("searchNoResults.p4")
+                </p>
+
+                <p class="govuk-body">
                     <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad">
                         @messages("site.searchAgain")
                     </a>

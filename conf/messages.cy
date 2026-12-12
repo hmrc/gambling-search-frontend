@@ -45,3 +45,4 @@ searchNoResults.p2 = You can try checking the postcode.
 searchNoResults.p3 = If you are searching for a non-UK postcode, you should
 searchNoResults.p4 = for their details.
 searchNoResults.serviceName = Machine Games Duty register
+searchNoResults.contactHmrc = contact HMRC (opens in new tab)

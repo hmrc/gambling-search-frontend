@@ -85,6 +85,27 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
       "must render the English/Welsh language toggle" in {
         page.select(".hmrc-service-navigation-language-select").size mustBe 1
       }
+
+      "must render the Contact HMRC paragraph and link" in {
+
+        val contactLink = page
+          .select("a.govuk-link")
+          .stream()
+          .filter(_.text() == "contact HMRC (opens in new tab)")
+          .findFirst()
+          .orElseThrow()
+
+        page.select("p.govuk-body").text must include(
+          "If you are searching for a non-UK postcode, you should contact HMRC (opens in new tab) for their details."
+        )
+
+        println(s"Message value: ${messages("searchNoResults.contactHmrc")}")
+        println(s"Rendered links: ${page.select("a.govuk-link").eachText}")
+
+        contactLink.attr("target") mustBe "_blank"
+        contactLink.attr("rel") must include("noopener")
+        contactLink.attr("rel") must include("noreferrer")
+      }
     }
   }
 }
