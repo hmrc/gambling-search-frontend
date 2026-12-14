@@ -105,6 +105,9 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
         contactLink.attr("target") mustBe "_blank"
         contactLink.attr("rel") must include("noopener")
         contactLink.attr("rel") must include("noreferrer")
+
+        // TODO: Add the Contact HMRC href once the correct URL is confirmed.
+
       }
     }
   }
