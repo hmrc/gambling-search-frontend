@@ -29,5 +29,8 @@ class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig
   val hmrcOnlineServiceDesk: String =
     config.get[String]("urls.hmrcOnlineServiceDesk")
 
+  val contactHmrcUrl: String =
+    config.get[String]("urls.contactHmrc")
+
   val gamblingBackendBaseUrl: String =
     servicesConfig.baseUrl("gambling")
