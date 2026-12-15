@@ -20,19 +20,21 @@ import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.gamblingsearchfrontend.views.html.SearchNoResultsView
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.gamblingsearchfrontend.config.AppConfig
 
 import javax.inject.Inject
 
 class SearchNoResultsController @Inject() (
   override val messagesApi: MessagesApi,
   val controllerComponents: MessagesControllerComponents,
-  view: SearchNoResultsView
+  view: SearchNoResultsView,
+  appConfig: AppConfig
 ) extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad: Action[AnyContent] = Action { implicit request =>
     request.getQueryString("postcode") match {
-      case Some(postcode) => Ok(view(postcode))
+      case Some(postcode) => Ok(view(postcode, appConfig.contactHmrcUrl))
       case None           => Redirect(routes.SearchForRegisteredBusinessController.onPageLoad)
     }
   }

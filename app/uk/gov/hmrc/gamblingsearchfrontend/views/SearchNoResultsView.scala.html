@@ -23,7 +23,7 @@ h1: H1,
 p: Paragraph,
 )
 
-@(postcode: String)(implicit request: Request[_], messages: Messages)
+@(postcode: String, contactHmrcUrl: String)(implicit request: Request[_], messages: Messages)
 
 
 @layout(
@@ -50,7 +50,7 @@ pageTitle = Some(
                     @messages("searchNoResults.p3")
                     @* TODO: Confirm the Contact HMRC URL and replace the placeholder href. *@
                     <a class="govuk-link"
-                       href="#"
+                       href="@contactHmrcUrl"
                        target="_blank"
                        rel="noopener noreferrer">
                         @messages("searchNoResults.contactHmrc")

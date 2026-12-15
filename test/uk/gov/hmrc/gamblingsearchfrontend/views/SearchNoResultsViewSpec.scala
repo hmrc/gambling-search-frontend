@@ -40,7 +40,10 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
   "SearchNoResultsView" - {
 
     "when showing the no results page" - {
-      val page = parse(view("SW1A 1AA"))
+
+      val contactHmrcUrl = "https://www.gov.uk/find-hmrc-contacts/gambling-duties-enquiries"
+
+      val page = parse(view("SW1A 1AA", contactHmrcUrl))
 
       "must render the correct title and heading" in {
         page.title mustBe "No results found - Machine Games Duty register - GOV.UK"
@@ -95,18 +98,16 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
           .findFirst()
           .orElseThrow()
 
+        contactLink.attr("href") mustBe
+          "https://www.gov.uk/find-hmrc-contacts/gambling-duties-enquiries"
+
         page.select("p.govuk-body").text must include(
           "If you are searching for a non-UK postcode, you should contact HMRC (opens in new tab) for their details."
         )
 
-        println(s"Message value: ${messages("searchNoResults.contactHmrc")}")
-        println(s"Rendered links: ${page.select("a.govuk-link").eachText}")
-
         contactLink.attr("target") mustBe "_blank"
         contactLink.attr("rel") must include("noopener")
         contactLink.attr("rel") must include("noreferrer")
-
-        // TODO: Add the Contact HMRC href once the correct URL is confirmed.
 
       }
     }
