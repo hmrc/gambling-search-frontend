@@ -69,7 +69,7 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
 
         backLink.size mustBe 1
         backLink.text mustBe "Back"
-        backLink.attr("href") mustBe routes.SearchForRegisteredBusinessController.onPageLoad.url
+        backLink.attr("href") mustBe routes.SearchForRegisteredBusinessController.onPageLoad().url
 
         page.select("main#main-content .govuk-back-link").size mustBe 0
       }
@@ -82,7 +82,7 @@ class SearchNoResultsViewSpec extends AnyFreeSpec with Matchers with GuiceOneApp
           .findFirst()
           .orElseThrow()
 
-        searchAgain.attr("href") mustBe routes.SearchForRegisteredBusinessController.onPageLoad.url
+        searchAgain.attr("href") mustBe routes.SearchForRegisteredBusinessController.onPageLoad().url
       }
 
       "must render the English/Welsh language toggle" in {

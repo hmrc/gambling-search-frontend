@@ -32,10 +32,10 @@ class SearchNoResultsController @Inject() (
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad: Action[AnyContent] = Action { implicit request =>
-    request.getQueryString("postcode") match {
+  def onPageLoad(postcode: Option[String]): Action[AnyContent] = Action { implicit request =>
+    postcode match {
       case Some(postcode) => Ok(view(postcode, appConfig.contactHmrcUrl))
-      case None           => Redirect(routes.SearchForRegisteredBusinessController.onPageLoad)
+      case None           => Redirect(routes.SearchForRegisteredBusinessController.onPageLoad())
     }
   }
 }

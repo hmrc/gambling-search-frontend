@@ -122,15 +122,16 @@ class SearchForRegisteredBusinessViewSpec extends AnyFreeSpec with Matchers with
 
     "when showing a page of more than 10 results" - {
       val page = parse(view(form.fill("G1 1AA"), results, PaginationParams(25, 10, 2)))
-      val base = routes.SearchForRegisteredBusinessController.onPageLoad.url
 
       "must render the record count above the table" in {
         page.select("#results-count").text mustBe "Displaying 11 to 20 of 25 records"
       }
 
       "must render pagination links carrying the encoded postcode and page number" in {
-        page.select(".govuk-pagination__prev a").attr("href") mustBe s"$base?postcode=G1+1AA&page=1"
-        page.select(".govuk-pagination__next a").attr("href") mustBe s"$base?postcode=G1+1AA&page=3"
+        page.select(".govuk-pagination__prev a").attr("href") mustBe
+          routes.SearchForRegisteredBusinessController.onPageLoad(Some("G1 1AA"), 1).url
+        page.select(".govuk-pagination__next a").attr("href") mustBe
+          routes.SearchForRegisteredBusinessController.onPageLoad(Some("G1 1AA"), 3).url
         page.select(".govuk-pagination__item--current a").text mustBe "2"
       }
     }

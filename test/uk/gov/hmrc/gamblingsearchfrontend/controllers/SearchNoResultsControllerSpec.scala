@@ -63,7 +63,7 @@ class SearchNoResultsControllerSpec extends AnyFreeSpec with Matchers with Optio
         val result = load("")
 
         status(result) mustBe SEE_OTHER
-        redirectLocation(result).value mustBe routes.SearchForRegisteredBusinessController.onPageLoad.url
+        redirectLocation(result).value mustBe routes.SearchForRegisteredBusinessController.onPageLoad().url
       }
     }
   }
