@@ -32,7 +32,7 @@ pageTitle = Some(
 ),
     fullWidth = true,
     showBackLink = true,
-    backLinkUrl = Some(SearchForRegisteredBusinessController.onPageLoad.url)
+    backLinkUrl = Some(SearchForRegisteredBusinessController.onPageLoad().url)
 ) {
 
         <div class="govuk-grid-row">
@@ -59,7 +59,7 @@ pageTitle = Some(
                 </p>
 
                 <p class="govuk-body">
-                    <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad">
+                    <a class="govuk-link" href="@SearchForRegisteredBusinessController.onPageLoad()">
                         @messages("site.searchAgain")
                     </a>
                 </p>

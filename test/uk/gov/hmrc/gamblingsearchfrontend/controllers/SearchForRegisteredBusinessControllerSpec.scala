@@ -32,7 +32,7 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.gamblingsearchfrontend.models.{MGDBusinessSearch, MGDBusinessSearchItem}
 import uk.gov.hmrc.gamblingsearchfrontend.services.GamblingService
-import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
+import uk.gov.hmrc.http.HeaderCarrier
 
 import scala.concurrent.Future
 
@@ -59,7 +59,7 @@ class SearchForRegisteredBusinessControllerSpec
   }
 
   private lazy val url =
-    routes.SearchForRegisteredBusinessController.onPageLoad.url
+    routes.SearchForRegisteredBusinessController.onPageLoad().url
 
   private val matchingBusinesses = MGDBusinessSearch(
     items = Seq(
@@ -172,7 +172,7 @@ class SearchForRegisteredBusinessControllerSpec
         Jsoup.parse(contentAsString(result)).select("#results-count").text mustBe "Displaying 21 to 25 of 25 records"
       }
 
-      "must redirect to page not found when the requested page has no results" in {
+      "must redirect to the last available page when the requested page is beyond the total number of pages" in {
         when(
           mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(99))(using
             any[HeaderCarrier]()
@@ -185,40 +185,42 @@ class SearchForRegisteredBusinessControllerSpec
 
         val result = load("?postcode=G1+1AA&page=99")
         status(result) mustBe SEE_OTHER
-        redirectLocation(result).value mustBe routes.PageNotFoundController.onPageLoad.url
+        redirectLocation(result).value mustBe
+          routes.SearchForRegisteredBusinessController.onPageLoad(Some("G1 1AA"), 3).url
       }
 
-      "must show the first page when the page is below 1 or not a number" in {
+      "must redirect to no results found when a page within the total number of pages returns no results" in {
         when(
-          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(1))(using
-            any[HeaderCarrier]()
-          )
-        ).thenReturn(Future.successful(paginatedBusinesses(1, 10)))
-
-        rowNames(load("?postcode=G1+1AA&page=0")) mustBe (1 to 10).map(i => s"Business $i")
-        rowNames(load("?postcode=G1+1AA&page=abc")) mustBe (1 to 10).map(i => s"Business $i")
-      }
-
-      "must redirect to page not found when no businesses are found" in {
-        when(
-          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("SW1A 1AA"), eqTo(10), eqTo(1))(using
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("G1 1AA"), eqTo(10), eqTo(3))(using
             any[HeaderCarrier]()
           )
         ).thenReturn(
-          Future.failed(
-            UpstreamErrorResponse(
-              "No registered business found for the given postcode",
-              NOT_FOUND
-            )
+          Future.successful(
+            MGDBusinessSearch(items = Seq.empty, totalRows = BigDecimal(25), searchDate = None)
           )
         )
 
-        val result = load("?postcode=SW1A+1AA")
+        val result = load("?postcode=G1+1AA&page=3")
         status(result) mustBe SEE_OTHER
-        redirectLocation(result).value mustBe routes.PageNotFoundController.onPageLoad.url
+        redirectLocation(result).value mustBe routes.SearchNoResultsController.onPageLoad(Some("G1 1AA")).url
       }
 
-      "must redirect to page not found when the backend returns empty results" in {
+      "must redirect to the first page when the requested page is below 1" in {
+        val result = load("?postcode=G1+1AA&page=0")
+
+        status(result) mustBe SEE_OTHER
+        redirectLocation(result).value mustBe routes.SearchForRegisteredBusinessController
+          .onPageLoad(Some("G1 1AA"))
+          .url
+        verifyNoInteractions(mockGamblingService)
+      }
+
+      "must return BAD_REQUEST when the requested page is not a number" in {
+        status(load("?postcode=G1+1AA&page=abc")) mustBe BAD_REQUEST
+        verifyNoInteractions(mockGamblingService)
+      }
+
+      "must redirect to no results found with the postcode when no businesses are found" in {
         when(
           mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("SW1A 1AA"), eqTo(10), eqTo(1))(using
             any[HeaderCarrier]()
@@ -228,7 +230,7 @@ class SearchForRegisteredBusinessControllerSpec
         )
         val result = load("?postcode=SW1A+1AA")
         status(result) mustBe SEE_OTHER
-        redirectLocation(result).value mustBe routes.PageNotFoundController.onPageLoad.url
+        redirectLocation(result).value mustBe routes.SearchNoResultsController.onPageLoad(Some("SW1A 1AA")).url
       }
 
       "must return BAD_REQUEST with the invalid error for a badly formatted postcode" in {

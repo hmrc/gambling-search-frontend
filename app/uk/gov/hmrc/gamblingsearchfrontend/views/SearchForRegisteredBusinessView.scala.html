@@ -16,8 +16,6 @@
 
 @import uk.gov.hmrc.gamblingsearchfrontend.controllers.routes.SearchForRegisteredBusinessController
 @import uk.gov.hmrc.gamblingsearchfrontend.models.{PaginationParams, RegisteredBusiness}
-@import java.net.URLEncoder
-@import java.nio.charset.StandardCharsets
 @import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.InputWidth.Fixed10
 @import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.govuk.errorsummary.*
 @import uk.gov.hmrc.gamblingsearchfrontend.viewmodels.govuk.input.*
@@ -39,8 +37,7 @@
 @(form: Form[_], results: Seq[RegisteredBusiness] = Nil, paginationParams: PaginationParams = PaginationParams(0, 10, 1))(implicit request: Request[_], messages: Messages)
 
 @pageUrl(page: Int) = @{
-    val postcode = URLEncoder.encode(form("value").value.getOrElse(""), StandardCharsets.UTF_8)
-    Call("GET", s"${SearchForRegisteredBusinessController.onPageLoad.url}?postcode=$postcode&page=$page")
+    SearchForRegisteredBusinessController.onPageLoad(form("value").value, page)
 }
 
 @layout(pageTitle = Some(title(form, "searchForRegisteredBusiness.title")), fullWidth = true) {
