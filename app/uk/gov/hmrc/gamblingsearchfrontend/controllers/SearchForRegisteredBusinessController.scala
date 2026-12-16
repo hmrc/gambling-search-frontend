@@ -23,6 +23,8 @@ import uk.gov.hmrc.gamblingsearchfrontend.models.{PaginationParams, RegisteredBu
 import uk.gov.hmrc.gamblingsearchfrontend.services.GamblingService
 import uk.gov.hmrc.gamblingsearchfrontend.views.html.SearchForRegisteredBusinessView
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.http.UpstreamErrorResponse
+import play.api.http.Status.NOT_FOUND
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -80,6 +82,10 @@ class SearchForRegisteredBusinessController @Inject() (
                     case Nil                            => redirectToNoResults(validPostcode)
                     case _                              => Ok(view(form.fill(validPostcode), results, pagination))
                   }
+                }
+                .recover {
+                  case e: UpstreamErrorResponse if e.statusCode == NOT_FOUND =>
+                    redirectToNoResults(validPostcode)
                 }
             }
         )
