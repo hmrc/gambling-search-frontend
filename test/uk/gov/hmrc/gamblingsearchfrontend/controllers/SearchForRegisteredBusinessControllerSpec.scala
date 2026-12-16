@@ -252,7 +252,6 @@ class SearchForRegisteredBusinessControllerSpec
         redirectLocation(result).value mustBe routes.SearchNoResultsController.onPageLoad(Some("SW1A 1AA")).url
       }
 
-
       "must return BAD_REQUEST with the invalid error for a badly formatted postcode" in {
         val result = load("?postcode=NOTAPOSTCODE")
         status(result) mustBe BAD_REQUEST
