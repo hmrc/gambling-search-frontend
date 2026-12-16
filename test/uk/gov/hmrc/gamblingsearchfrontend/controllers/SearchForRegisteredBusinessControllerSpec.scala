@@ -32,8 +32,7 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.gamblingsearchfrontend.models.{MGDBusinessSearch, MGDBusinessSearchItem}
 import uk.gov.hmrc.gamblingsearchfrontend.services.GamblingService
-import uk.gov.hmrc.http.HeaderCarrier
-
+import uk.gov.hmrc.http.{HeaderCarrier, UpstreamErrorResponse}
 import scala.concurrent.Future
 
 class SearchForRegisteredBusinessControllerSpec
@@ -232,6 +231,27 @@ class SearchForRegisteredBusinessControllerSpec
         status(result) mustBe SEE_OTHER
         redirectLocation(result).value mustBe routes.SearchNoResultsController.onPageLoad(Some("SW1A 1AA")).url
       }
+
+      "must redirect to no results found when the backend returns NOT_FOUND" in {
+        when(
+          mockGamblingService.getMGDBusinessSearch(eqTo("mgd"), eqTo("SW1A 1AA"), eqTo(10), eqTo(1))(using
+            any[HeaderCarrier]()
+          )
+        ).thenReturn(
+          Future.failed(
+            UpstreamErrorResponse(
+              "No registered business found for the given postcode",
+              NOT_FOUND
+            )
+          )
+        )
+
+        val result = load("?postcode=SW1A+1AA")
+
+        status(result) mustBe SEE_OTHER
+        redirectLocation(result).value mustBe routes.SearchNoResultsController.onPageLoad(Some("SW1A 1AA")).url
+      }
+
 
       "must return BAD_REQUEST with the invalid error for a badly formatted postcode" in {
         val result = load("?postcode=NOTAPOSTCODE")
