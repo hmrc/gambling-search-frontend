@@ -5,23 +5,23 @@ site.govuk = GOV.UK
 site.back = Yn ôl
 site.searchAgain = Chwilio eto
 site.contactHmrc = Contact HMRC
-site.pagination.landmark = Pagination
+site.pagination.landmark = Rhifau’r tudalennau
 site.pagination.item = Page {0}
 site.pagination.page = page
-site.pagination.previous = Previous
-site.pagination.next = Next
+site.pagination.previous = Blaenorol
+site.pagination.next = Nesaf
 
-error.title.prefix = Error:
-error.prefix = Error
-error.summary.title = There is a problem
+error.title.prefix = Gwall:
+error.prefix = Gwall
+error.summary.title = Mae problem
 
-pageNotFound.title = Page not found
-pageNotFound.heading = Page not found
-pageNotFound.p1 = If you typed the web address, check it is correct.
-pageNotFound.p2 = If you pasted the web address, check you copied the entire address.
-pageNotFound.p3 = If the web address is correct or you selected a link or button, contact the
-pageNotFound.p3.link = HMRC Online Services Helpdesk (opens in new tab)
-pageNotFound.p3.after = if you need to speak to someone.
+pageNotFound.title = Heb ddod o hyd i’r dudalen
+pageNotFound.heading = Heb ddod o hyd i’r dudalen
+pageNotFound.p1 = Os gwnaethoch deipio’r cyfeiriad gwe, gwiriwch ei fod yn gywir.
+pageNotFound.p2 = Os gwnaethoch ludo’r cyfeiriad gwe, gwiriwch eich bod wedi copïo’r cyfeiriad yn llawn.
+pageNotFound.p3 = Os yw’r cyfeiriad gwe yn gywir, neu os dewisoch gysylltiad neu fotwm, cysylltwch â
+pageNotFound.p3.link = Desg Gymorth Gwasanaethau Ar-lein CThEF (yn agor tab newydd)
+pageNotFound.p3.after = os oes angen i chi siarad â rhywun.
 
 searchForRegisteredBusiness.title = Chwilio am fusnesau a gofrestrwyd ar gyfer Toll Peiriannau Hapchwarae
 searchForRegisteredBusiness.heading = Chwilio am fusnesau a gofrestrwyd ar gyfer Toll Peiriannau Hapchwarae
