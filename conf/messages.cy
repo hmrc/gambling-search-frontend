@@ -4,10 +4,10 @@ site.govuk = GOV.UK
 
 site.back = Yn ôl
 site.searchAgain = Chwilio eto
-site.contactHmrc = Contact HMRC
+site.contactHmrc = Cysylltwch â CThEF
 site.pagination.landmark = Rhifau’r tudalennau
-site.pagination.item = Page {0}
-site.pagination.page = page
+site.pagination.item = Tudalen {0}
+site.pagination.page = tudalen
 site.pagination.previous = Blaenorol
 site.pagination.next = Nesaf
 
